@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>외주 서비스 신청 — BizWay</title>
+<meta name="description" content="제품 디자인, 시제품 제작, 3D 설계, 패키지 제작, 웹 개발, 행정서류 관리 외주 신청">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/page.css">
+<script src="/js/common.js" defer></script>
+<script src="/js/apply.js" defer></script>
+</head>
+<body class="page">
+<svg class="sprite" aria-hidden="true">
+  <symbol id="bw-mark" viewBox="0 0 200 160">
+    <polygon class="lg-b" points="3,37 38,37 79,157 44,157"/>
+    <polygon class="lg-d" points="44,157 78,157 117,37 83,37"/>
+    <polygon class="lg-b" points="84,37 120,37 160,157 126,157"/>
+    <polygon class="lg-d" points="126,157 160,157 200,37 164,37"/>
+    <circle class="lg-m" cx="182" cy="14" r="13"/>
+  </symbol>
+</svg>
+
+<header class="pnav">
+  <div class="pnav__inner">
+    <a class="brand" href="/" aria-label="BizWay 홈">
+      <svg class="brand__mark" aria-hidden="true"><use href="#bw-mark"/></svg>
+      <span class="wm"><span class="wm__a">Biz</span><span class="wm__b">Way</span></span>
+    </a>
+    <a class="pnav__back" href="/">홈으로</a>
+  </div>
+</header>
+
+<main class="apply">
+  <div class="apply__head">
+    <p class="eyebrow">OUTSOURCING REQUEST</p>
+    <h1 class="apply__title">외주 서비스 신청</h1>
+    <p class="apply__desc">필요한 서비스와 제작 요구사항을 남겨 주시면<br class="br-m"> 담당자가 확인 후 업체 매칭과 견적을 안내드립니다.<br>회원가입 없이 신청할 수 있습니다.</p>
+  </div>
+
+  <ol class="steps" aria-label="신청 단계">
+    <li class="steps__i is-on" data-step="0"><span>01</span>서비스 선택</li>
+    <li class="steps__i" data-step="1"><span>02</span>제작 요구사항</li>
+    <li class="steps__i" data-step="2"><span>03</span>신청자 정보</li>
+  </ol>
+
+  <form class="form apply__form" id="apply-form" novalidate>
+    <!-- STEP 1 -->
+    <section class="apply__step" data-panel="0">
+      <h2 class="apply__h">어떤 외주가 필요하신가요?</h2>
+      <p class="apply__sub">여러 개를 함께 선택할 수 있습니다.</p>
+      <fieldset class="field">
+        <legend class="sr">희망 외주 서비스</legend>
+        <div class="svc-pick" id="svc-pick"></div>
+        <p class="field__err" data-for="services"></p>
+      </fieldset>
+    </section>
+
+    <!-- STEP 2 -->
+    <section class="apply__step" data-panel="1" hidden>
+      <h2 class="apply__h">무엇을 만들고 싶으신가요?</h2>
+      <p class="apply__sub">아는 만큼만 적어 주셔도 됩니다. 상담에서 함께 구체화합니다.</p>
+      <div class="field">
+        <label for="a-item">창업 아이템명 <em>*</em></label>
+        <input id="a-item" name="item_name" type="text" maxlength="60" placeholder="ex) 휴대용 공기질 측정기">
+        <p class="field__err" data-for="item_name"></p>
+      </div>
+      <div class="field">
+        <label for="a-req">제작 요구사항 <em>*</em></label>
+        <textarea id="a-req" name="requirements" rows="6" maxlength="3000" placeholder="제작 목적, 원하는 결과물, 수량, 참고할 제품이나 스타일 등을 적어 주세요."></textarea>
+        <p class="field__count"><span data-count="a-req">0</span> / 3,000</p>
+        <p class="field__err" data-for="requirements"></p>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="a-schedule">희망 완료 시점</label>
+          <input id="a-schedule" name="schedule" type="text" maxlength="40" placeholder="ex) 2027년 2월 말 / 라운드 종료 전">
+          <p class="field__err" data-for="schedule"></p>
+        </div>
+        <div class="field">
+          <label for="a-budget">예상 예산</label>
+          <select id="a-budget" name="budget" data-options="budgets"><option value="">선택 안 함</option></select>
+          <p class="field__err" data-for="budget"></p>
+        </div>
+      </div>
+      <div class="field">
+        <label for="a-ref">참고 자료 링크</label>
+        <input id="a-ref" name="reference_url" type="url" maxlength="300" placeholder="https:// (구글 드라이브, 노션 등 공유 링크)">
+        <p class="field__err" data-for="reference_url"></p>
+      </div>
+    </section>
+
+    <!-- STEP 3 -->
+    <section class="apply__step" data-panel="2" hidden>
+      <h2 class="apply__h">신청자 정보를 입력해 주세요.</h2>
+      <p class="apply__sub">입력하신 연락처로 상담 일정을 안내드립니다.</p>
+      <div class="field">
+        <label for="a-name">성함 <em>*</em></label>
+        <input id="a-name" name="name" type="text" autocomplete="name" maxlength="30" placeholder="ex) 홍길동">
+        <p class="field__err" data-for="name"></p>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="a-phone">연락처 <em>*</em></label>
+          <input id="a-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="ex) 010-1234-5678">
+          <p class="field__err" data-for="phone"></p>
+        </div>
+        <div class="field">
+          <label for="a-email">이메일 <em>*</em></label>
+          <input id="a-email" name="email" type="email" autocomplete="email" maxlength="100" placeholder="ex) name@company.com">
+          <p class="field__err" data-for="email"></p>
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="a-program">참여 지원사업 <em>*</em></label>
+          <select id="a-program" name="program" data-options="programs"><option value="">선택해 주세요</option></select>
+          <p class="field__err" data-for="program"></p>
+        </div>
+        <div class="field">
+          <label for="a-round">현재 진행 라운드 <em>*</em></label>
+          <select id="a-round" name="round" data-options="rounds"><option value="">선택해 주세요</option></select>
+          <p class="field__err" data-for="round"></p>
+        </div>
+      </div>
+      <div class="field">
+        <label for="a-msg">추가 문의</label>
+        <textarea id="a-msg" name="message" rows="3" maxlength="2000" placeholder="상담 시 함께 확인하고 싶은 내용이 있다면 적어 주세요."></textarea>
+        <p class="field__err" data-for="message"></p>
+      </div>
+      <div class="hp" aria-hidden="true"><label>웹사이트 <input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+      <div class="consent">
+        <label class="check"><input type="checkbox" name="consent_privacy"><span><b>[필수]</b> 개인정보 수집 및 이용 동의</span></label>
+        <button class="consent__view" type="button" data-open="privacy-modal">보기</button>
+      </div>
+      <p class="field__err" data-for="consent_privacy"></p>
+      <div class="consent">
+        <label class="check"><input type="checkbox" name="consent_marketing"><span><b>[선택]</b> 서비스 소식 및 지원사업 정보 수신 동의</span></label>
+      </div>
+    </section>
+
+    <div class="apply__nav">
+      <button class="btn btn--line btn--lg" type="button" id="a-prev" hidden>이전</button>
+      <button class="btn btn--primary btn--lg" type="button" id="a-next">다음</button>
+      <button class="btn btn--primary btn--lg" type="submit" id="a-submit" hidden>외주 신청하기</button>
+    </div>
+    <p class="form__note" id="apply-msg" role="status"></p>
+  </form>
+
+  <div class="done apply__done" id="apply-done" hidden tabindex="-1">
+    <p class="done__eyebrow">신청 완료</p>
+    <h2 class="done__title">외주 신청이 접수되었습니다.</h2>
+    <p class="done__desc">담당자가 요구사항을 검토한 뒤 영업일 기준 1~2일 안에 연락드립니다.<br>업체 매칭과 견적 안내는 상담 후 진행됩니다.</p>
+    <dl class="done__meta"><dt>접수번호</dt><dd id="apply-receipt">-</dd></dl>
+    <dl class="done__meta done__meta--sub"><dt>신청 서비스</dt><dd id="apply-services">-</dd></dl>
+    <div class="done__actions">
+      <a class="btn btn--primary" href="/">홈으로</a>
+      <a class="btn btn--line" href="/apply.html">새 외주 신청</a>
+    </div>
+  </div>
+</main>
+
+<footer class="footer footer--min">
+  <div class="wrap">
+    <p class="footer__disclaimer">비즈웨이(BizWay)는 모두의창업 공식 운영기관이 아닌 독립적인 사업화 지원 서비스입니다.</p>
+    <p class="footer__copy"><a href="/privacy.html"><b>개인정보처리방침</b></a> · <a href="/terms.html">이용약관</a> · © BizWay</p>
+  </div>
+</footer>
+
+<div class="modal" id="privacy-modal" hidden role="dialog" aria-modal="true" aria-labelledby="pm-title">
+  <div class="modal__box">
+    <h3 id="pm-title">개인정보 수집 및 이용 동의</h3>
+    <table class="modal__table">
+      <tr><th>수집 항목</th><td>성함, 연락처, 이메일, 참여 지원사업, 진행 라운드, 희망 서비스, 상담·제작 요청 내용</td></tr>
+      <tr><th>이용 목적</th><td>상담 신청 확인 및 회신, 외주 매칭·견적 안내, 서비스 진행 관리</td></tr>
+      <tr><th>보유 기간</th><td>상담 종료 후 1년 (계약이 체결된 경우 관계 법령에 따른 보존 기간)</td></tr>
+    </table>
+    <p>동의를 거부할 수 있으며, 거부 시 신청이 제한됩니다. 외주업체에 정보를 제공해야 하는 경우 별도로 동의를 받습니다. 자세한 내용은 <a href="/privacy.html" target="_blank" rel="noopener">개인정보처리방침</a>을 확인해 주세요.</p>
+    <button class="btn btn--primary btn--block" type="button" data-close>확인</button>
+  </div>
+</div>
+</body>
+</html>

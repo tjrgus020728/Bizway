@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BizWay 비즈웨이 — 정부지원사업 사업화 지원 서비스</title>
+<meta name="description" content="모두의창업 참여자를 위한 외주업체 매칭, 프로젝트 관리, 행정서류 관리 통합 사업화 지원 서비스 BizWay">
+<meta name="theme-color" content="#0B1222">
+<meta property="og:title" content="BizWay 비즈웨이">
+<meta property="og:description" content="창업은 당신이, 복잡한 사업화는 비즈웨이가.">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/css/site.css">
+<script src="/js/common.js" defer></script>
+<script src="/js/site.js" defer></script>
+</head>
+<body class="home">
+
+<svg class="sprite" aria-hidden="true">
+  <symbol id="bw-mark" viewBox="0 0 200 160">
+    <polygon class="lg-b" points="3,37 38,37 79,157 44,157"/>
+    <polygon class="lg-d" points="44,157 78,157 117,37 83,37"/>
+    <polygon class="lg-b" points="84,37 120,37 160,157 126,157"/>
+    <polygon class="lg-d" points="126,157 160,157 200,37 164,37"/>
+    <circle class="lg-m" cx="182" cy="14" r="13"/>
+  </symbol>
+</svg>
+
+<a class="skip" href="#main">본문 바로가기</a>
+
+<!-- ① 네비게이션 -->
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <a class="brand" href="#top" aria-label="BizWay 홈">
+      <svg class="brand__mark" aria-hidden="true"><use href="#bw-mark"/></svg>
+      <span class="wm"><span class="wm__a">Biz</span><span class="wm__b">Way</span></span>
+    </a>
+    <nav class="nav__menu" aria-label="주요 메뉴">
+      <a href="#services">서비스 소개</a>
+      <a href="#outsourcing">외주 서비스</a>
+      <a href="#process">이용 방법</a>
+      <a href="#cases">성공 사례</a>
+      <a href="#about">회사 소개</a>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--ghost btn--sm" href="/admin/">관리자 로그인</a>
+      <a class="btn btn--primary btn--sm" href="#consult">무료 상담 신청</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="mmenu" id="mobile-menu" hidden>
+  <nav aria-label="모바일 메뉴">
+    <a href="#services">서비스 소개</a>
+    <a href="#outsourcing">외주 서비스</a>
+    <a href="#process">이용 방법</a>
+    <a href="#cases">성공 사례</a>
+    <a href="#about">회사 소개</a>
+  </nav>
+  <div class="mmenu__actions">
+    <a class="btn btn--primary" href="#consult">무료 상담 신청</a>
+    <a class="btn btn--line-light" href="/apply.html">외주 신청하기</a>
+    <a class="mmenu__admin" href="/admin/">관리자 로그인</a>
+  </div>
+</div>
+
+<main id="main">
+
+<!-- ② 메인 -->
+<section class="hero" id="top">
+  <canvas class="hero__wave" id="wave" aria-hidden="true"></canvas>
+  <div class="hero__shade" aria-hidden="true"></div>
+  <div class="hero__body">
+    <p class="pill reveal"><i></i>STARTUP BUSINESS PARTNER</p>
+    <div class="hero__logo reveal" role="img" aria-label="BizWay">
+      <svg class="hero__mark" aria-hidden="true"><use href="#bw-mark"/></svg>
+      <span class="wm wm--hero"><span class="wm__a">Biz</span><span class="wm__b">Way</span></span>
+    </div>
+    <h1 class="hero__title reveal">
+      <span>창업은 당신이,</span>
+      <span class="hero__title-2">복잡한 사업화는 비즈웨이가.</span>
+    </h1>
+    <p class="hero__sub reveal">모두의창업 참여자를 위한 외주업체 매칭 및 사업화 통합 관리 서비스</p>
+  </div>
+  <div class="hero__keywords" aria-label="제공 서비스">
+    <div class="marquee">
+      <ul class="marquee__track">
+        <li>제품 디자인</li><li>시제품 제작</li><li>3D 설계</li><li>패키지 제작</li><li>웹 개발</li><li>행정서류 관리</li>
+      </ul>
+      <ul class="marquee__track" aria-hidden="true">
+        <li>제품 디자인</li><li>시제품 제작</li><li>3D 설계</li><li>패키지 제작</li><li>웹 개발</li><li>행정서류 관리</li>
+      </ul>
+    </div>
+  </div>
+  <a class="hero__scroll" href="#services">SCROLL</a>
+</section>
+
+<!-- ③ 핵심 서비스 -->
+<section class="sec sec--white" id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="sec-title reveal">사업화의 세 가지 과정을<br>하나로 연결합니다.</h2>
+      <p class="sec-desc reveal">업체 선정부터 제작 관리, 사업비 집행 서류까지<br>창업자가 따로 챙기던 일을 한 흐름으로 처리합니다.</p>
+    </div>
+    <div class="cols3">
+      <article class="col reveal">
+        <p class="col__no">01 <small>외주업체 매칭</small></p>
+        <h3 class="col__title">맞는 업체를 찾아드립니다.</h3>
+        <p class="col__desc">아이템과 예산, 일정에 맞는 전문 외주업체를 선정하고 비교견적과 제작 조건을 함께 검토합니다.</p>
+        <ul class="dash">
+          <li>전문업체 선정 · 비교견적</li>
+          <li>제작 조건 · 과업 범위 검토</li>
+        </ul>
+      </article>
+      <article class="col reveal">
+        <p class="col__no">02 <small>프로젝트 관리</small></p>
+        <h3 class="col__title">끝까지 챙깁니다.</h3>
+        <p class="col__desc">업체와의 소통부터 제작 일정, 중간 검수와 수정 요청까지 창업자 대신 프로젝트 전 과정을 관리합니다.</p>
+        <ul class="dash">
+          <li>업체 소통 · 제작 일정 관리</li>
+          <li>중간 검수 · 수정 요청</li>
+        </ul>
+      </article>
+      <article class="col reveal">
+        <p class="col__no">03 <small>행정서류 관리</small></p>
+        <h3 class="col__title">서류까지 준비합니다.</h3>
+        <p class="col__desc">견적서, 계약서, 거래명세서, 결과보고서 등 실제 거래와 사업비 집행에 필요한 서류 작성을 지원합니다.</p>
+        <ul class="dash">
+          <li>견적서 · 계약서 · 거래명세서</li>
+          <li>결과보고서 · 증빙자료 정리</li>
+        </ul>
+      </article>
+    </div>
+    <div class="cta-row reveal">
+      <div>
+        <p class="cta-row__title">외주 선정부터 서류 정리까지, 창업자는 아이템에만 집중하세요.</p>
+        <p class="cta-row__note">* 정부지원사업 사업비 집행 가능 여부는 각 사업의 운영 지침에 따라 확인합니다.</p>
+      </div>
+      <a class="btn btn--primary btn--lg" href="#consult">무료 상담 신청</a>
+    </div>
+  </div>
+</section>
+
+<!-- 외주 서비스 -->
+<section class="sec sec--white sec--tight" id="outsourcing">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">OUTSOURCING</p>
+        <h2 class="sec-title reveal">필요한 외주를<br>한 곳에서 신청하세요.</h2>
+      </div>
+      <p class="sec-desc reveal">서비스를 선택하고 제작 요구사항을 남기면<br>담당자가 업체 매칭과 견적을 안내드립니다.</p>
+    </div>
+    <ol class="svc-list" id="svc-list">
+      <!-- site.js가 /api/meta 기준으로 채움. JS 미동작 시 아래 기본 목록 표시 -->
+      <li class="svc"><a href="/apply.html?service=product-design"><span class="svc__no">01</span><span class="svc__name">제품 디자인</span><span class="svc__desc">제품 외형, 컬러·소재(CMF), 사용성을 고려한 제품 디자인</span><span class="svc__go">신청하기</span></a></li>
+      <li class="svc"><a href="/apply.html?service=prototype"><span class="svc__no">02</span><span class="svc__name">시제품 제작</span><span class="svc__desc">3D 프린팅, CNC 가공, 목업 등 검증용 시제품 제작</span><span class="svc__go">신청하기</span></a></li>
+      <li class="svc"><a href="/apply.html?service=3d-design"><span class="svc__no">03</span><span class="svc__name">3D 설계</span><span class="svc__desc">시제품과 양산을 위한 3D 모델링 및 도면 작업</span><span class="svc__go">신청하기</span></a></li>
+      <li class="svc"><a href="/apply.html?service=package"><span class="svc__no">04</span><span class="svc__name">패키지 제작</span><span class="svc__desc">패키지 디자인부터 인쇄·제작까지</span><span class="svc__go">신청하기</span></a></li>
+      <li class="svc"><a href="/apply.html?service=web"><span class="svc__no">05</span><span class="svc__name">웹 개발</span><span class="svc__desc">브랜드 홈페이지, 랜딩페이지, 간단한 웹 서비스 개발</span><span class="svc__go">신청하기</span></a></li>
+      <li class="svc"><a href="/apply.html?service=documents"><span class="svc__no">06</span><span class="svc__name">행정서류 관리</span><span class="svc__desc">견적서, 계약서, 거래명세서, 결과보고서 작성 지원</span><span class="svc__go">신청하기</span></a></li>
+    </ol>
+    <div class="svc-foot">
+      <a class="btn btn--dark btn--lg" href="/apply.html">외주 신청하기</a>
+    </div>
+  </div>
+</section>
+
+<!-- ④ 이용 프로세스 -->
+<section class="sec sec--navy" id="process">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow eyebrow--line">PROCESS</p>
+        <h2 class="sec-title reveal">외주 신청부터 결과물 납품까지<br>한 흐름으로 이어집니다.</h2>
+      </div>
+      <p class="sec-desc sec-desc--light reveal">창업자가 따로 챙기던 일을 비즈웨이가 단계별로 관리합니다.</p>
+    </div>
+
+    <div class="ptabs" role="tablist" aria-label="이용 프로세스">
+      <button class="ptab is-active" role="tab" id="ptab-0" aria-selected="true" aria-controls="ppanel" data-i="0"><span class="ptab__bar"><i></i></span><span class="ptab__no">01</span><span class="ptab__name">상담 신청</span></button>
+      <button class="ptab" role="tab" id="ptab-1" aria-selected="false" aria-controls="ppanel" data-i="1" tabindex="-1"><span class="ptab__bar"><i></i></span><span class="ptab__no">02</span><span class="ptab__name">업체 매칭</span></button>
+      <button class="ptab" role="tab" id="ptab-2" aria-selected="false" aria-controls="ppanel" data-i="2" tabindex="-1"><span class="ptab__bar"><i></i></span><span class="ptab__no">03</span><span class="ptab__name">견적·계약</span></button>
+      <button class="ptab" role="tab" id="ptab-3" aria-selected="false" aria-controls="ppanel" data-i="3" tabindex="-1"><span class="ptab__bar"><i></i></span><span class="ptab__no">04</span><span class="ptab__name">제작 관리</span></button>
+      <button class="ptab" role="tab" id="ptab-4" aria-selected="false" aria-controls="ppanel" data-i="4" tabindex="-1"><span class="ptab__bar"><i></i></span><span class="ptab__no">05</span><span class="ptab__name">서류 관리</span></button>
+      <button class="ptab" role="tab" id="ptab-5" aria-selected="false" aria-controls="ppanel" data-i="5" tabindex="-1"><span class="ptab__bar"><i></i></span><span class="ptab__no">06</span><span class="ptab__name">검수·납품</span></button>
+    </div>
+
+    <div class="ppanel" id="ppanel" role="tabpanel" aria-labelledby="ptab-0">
+      <div class="ppanel__text">
+        <p class="ppanel__step" id="p-step">STEP 01</p>
+        <h3 class="ppanel__title" id="p-title"></h3>
+        <p class="ppanel__desc" id="p-desc"></p>
+        <ul class="ppanel__points" id="p-points"></ul>
+        <a class="btn btn--line-light btn--lg" href="#consult" id="p-cta">상담 신청하기</a>
+      </div>
+      <div class="ppanel__visual">
+        <div class="mock" id="p-visual" aria-hidden="true"></div>
+        <p class="mock__caption">* 업무 흐름을 설명하기 위한 예시 화면입니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ⑤ 성과 및 성공 사례 -->
+<section class="sec sec--white" id="cases">
+  <div class="wrap">
+    <h2 class="sec-title reveal">실제 창업지원사업 경험으로 증명합니다.</h2>
+    <div class="stats">
+      <div class="stat reveal">
+        <p class="stat__label">파이널 라운드</p>
+        <p class="stat__value">FINAL ROUND</p>
+        <p class="stat__note">모두의창업 로컬트랙 파이널 라운드 진출 지원</p>
+      </div>
+      <div class="stat reveal">
+        <p class="stat__label">라운드별 지원</p>
+        <p class="stat__value">1R · 2R</p>
+        <p class="stat__note">단계별 사업화 및 지원금 집행 경험<br>1·2라운드 외주용역부터 서류 작업까지 다수 진행</p>
+      </div>
+      <div class="stat reveal">
+        <p class="stat__label">통합 지원</p>
+        <p class="stat__value">ONE-STOP</p>
+        <p class="stat__note">외주업체 선정부터 행정서류 관리까지</p>
+      </div>
+    </div>
+
+    <div class="pf">
+      <div class="pf__head">
+        <p class="pf__label">프로젝트 포트폴리오</p>
+        <p class="pf__hint">고객 동의를 받은 실제 진행 사례만 공개합니다.</p>
+      </div>
+      <div class="pf__list" id="pf-list" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 회사 소개 -->
+<section class="sec sec--gray" id="about">
+  <div class="wrap about">
+    <div class="about__lead">
+      <p class="eyebrow">ABOUT BIZWAY</p>
+      <h2 class="sec-title reveal">창업자가<br>창업에만 집중할 수 있도록.</h2>
+      <p class="about__body reveal">비즈웨이는 정부지원사업에 참여하는 창업자가 외주업체 선정, 제작 일정 관리, 사업비 집행 서류 작성에 쓰는 시간을 줄이기 위해 만든 사업화 지원 서비스입니다. 모두의창업 참여 과정에서 쌓은 경험을 바탕으로 사업화 실무를 창업자 곁에서 함께 처리합니다.</p>
+    </div>
+    <dl class="about__list">
+      <div class="reveal"><dt>독립적인 지원 서비스</dt><dd>비즈웨이는 모두의창업 공식 운영기관이 아닌 독립적인 사업화 지원 서비스입니다.</dd></div>
+      <div class="reveal"><dt>지침 우선 원칙</dt><dd>사업비 집행은 각 지원사업의 운영 지침과 전담기관 안내를 기준으로 확인합니다.</dd></div>
+      <div class="reveal"><dt>투명한 진행</dt><dd>견적, 일정, 검수 내역을 창업자와 함께 공유하며 진행합니다.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ⑥ 무료 상담 신청 -->
+<section class="consult" id="consult">
+  <div class="consult__left">
+    <div class="consult__left-in">
+      <h2 class="consult__title reveal">사업화의 시작,<br>무엇이 필요한지<br>먼저 확인해 보세요.</h2>
+      <p class="consult__sub reveal">상담에서는 이런 내용을 함께 확인합니다.</p>
+      <ol class="consult__list">
+        <li><span>01</span>지원사업 단계와 남은 집행 일정</li>
+        <li><span>02</span>필요한 외주 범위와 적합한 업체 유형</li>
+        <li><span>03</span>예산 안에서 가능한 제작 조건</li>
+        <li><span>04</span>집행에 필요한 행정서류 목록</li>
+      </ol>
+      <p class="consult__alt"><strong>제작할 내용이 정해져 있나요?</strong> <a href="/apply.html">외주 신청 바로가기 &gt;</a></p>
+    </div>
+  </div>
+  <div class="consult__right">
+    <form class="form" id="consult-form" novalidate>
+      <h3 class="form__title">무료 상담 신청</h3>
+      <div class="field">
+        <label for="c-name">성함 <em>*</em></label>
+        <input id="c-name" name="name" type="text" autocomplete="name" maxlength="30" placeholder="ex) 홍길동" required>
+        <p class="field__err" data-for="name"></p>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="c-phone">연락처 <em>*</em></label>
+          <input id="c-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="ex) 010-1234-5678" required>
+          <p class="field__err" data-for="phone"></p>
+        </div>
+        <div class="field">
+          <label for="c-email">이메일 <em>*</em></label>
+          <input id="c-email" name="email" type="email" autocomplete="email" maxlength="100" placeholder="ex) name@company.com" required>
+          <p class="field__err" data-for="email"></p>
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="c-program">참여 지원사업 <em>*</em></label>
+          <select id="c-program" name="program" required data-options="programs"><option value="">선택해 주세요</option></select>
+          <p class="field__err" data-for="program"></p>
+        </div>
+        <div class="field">
+          <label for="c-round">현재 진행 라운드 <em>*</em></label>
+          <select id="c-round" name="round" required data-options="rounds"><option value="">선택해 주세요</option></select>
+          <p class="field__err" data-for="round"></p>
+        </div>
+      </div>
+      <fieldset class="field">
+        <legend>희망 외주 서비스 <em>*</em> <span class="field__hint">복수 선택 가능</span></legend>
+        <div class="chips" data-options="services"></div>
+        <p class="field__err" data-for="services"></p>
+      </fieldset>
+      <div class="field">
+        <label for="c-message">상담 내용 <em>*</em></label>
+        <textarea id="c-message" name="message" rows="4" maxlength="2000" placeholder="창업 아이템, 필요한 작업, 궁금한 점을 자유롭게 적어 주세요." required></textarea>
+        <p class="field__count"><span data-count="c-message">0</span> / 2,000</p>
+        <p class="field__err" data-for="message"></p>
+      </div>
+      <div class="hp" aria-hidden="true"><label>웹사이트 <input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+      <div class="consent">
+        <label class="check"><input type="checkbox" name="consent_privacy" required><span><b>[필수]</b> 개인정보 수집 및 이용 동의</span></label>
+        <button class="consent__view" type="button" data-open="privacy-modal">보기</button>
+      </div>
+      <p class="field__err" data-for="consent_privacy"></p>
+      <div class="consent">
+        <label class="check"><input type="checkbox" name="consent_marketing"><span><b>[선택]</b> 서비스 소식 및 지원사업 정보 수신 동의</span></label>
+      </div>
+      <button class="btn btn--primary btn--block btn--xl" type="submit">무료 상담 신청하기</button>
+      <p class="form__note" id="consult-msg" role="status">신청 내용은 담당자 확인 후 기재하신 연락처로 안내드립니다.</p>
+    </form>
+    <div class="done" id="consult-done" hidden tabindex="-1">
+      <p class="done__eyebrow">신청 완료</p>
+      <h3 class="done__title">상담 신청이 접수되었습니다.</h3>
+      <p class="done__desc">담당자가 내용을 확인한 뒤 영업일 기준 1~2일 안에 기재하신 연락처로 연락드립니다.</p>
+      <dl class="done__meta"><dt>접수번호</dt><dd id="consult-receipt">-</dd></dl>
+      <div class="done__actions">
+        <a class="btn btn--primary" href="/apply.html">외주 신청도 이어서 하기</a>
+        <button class="btn btn--line" type="button" id="consult-again">새 상담 신청</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ⑦ 자주 묻는 질문 -->
+<section class="sec sec--gray" id="faq">
+  <div class="wrap wrap--narrow">
+    <h2 class="sec-title sec-title--center reveal">자주 묻는 질문</h2>
+    <div class="faq" id="faq-list"></div>
+  </div>
+</section>
+
+</main>
+
+<!-- ⑧ 푸터 -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <a class="brand brand--light" href="#top" aria-label="BizWay 홈">
+        <svg class="brand__mark" aria-hidden="true"><use href="#bw-mark"/></svg>
+        <span class="wm"><span class="wm__a">Biz</span><span class="wm__b">Way</span></span>
+      </a>
+      <nav class="footer__links" aria-label="푸터 메뉴">
+        <a href="#services">서비스 소개</a>
+        <a href="#about">회사 소개</a>
+        <a href="#consult">무료 상담</a>
+        <a href="/privacy.html"><b>개인정보처리방침</b></a>
+        <a href="/terms.html">이용약관</a>
+      </nav>
+    </div>
+    <p class="footer__disclaimer">비즈웨이(BizWay)는 모두의창업 공식 운영기관이 아닌 독립적인 사업화 지원 서비스입니다. 정부지원사업의 선정·평가·사업비 집행 승인은 각 사업의 운영기관과 전담기관이 결정합니다.</p>
+    <p class="footer__copy">© <span id="year">2026</span> BizWay. All rights reserved.</p>
+  </div>
+</footer>
+
+<!-- 개인정보 수집·이용 동의 안내 -->
+<div class="modal" id="privacy-modal" hidden role="dialog" aria-modal="true" aria-labelledby="pm-title">
+  <div class="modal__box">
+    <h3 id="pm-title">개인정보 수집 및 이용 동의</h3>
+    <table class="modal__table">
+      <tr><th>수집 항목</th><td>성함, 연락처, 이메일, 참여 지원사업, 진행 라운드, 희망 서비스, 상담·제작 요청 내용</td></tr>
+      <tr><th>이용 목적</th><td>상담 신청 확인 및 회신, 외주 매칭·견적 안내, 서비스 진행 관리</td></tr>
+      <tr><th>보유 기간</th><td>상담 종료 후 1년 (계약이 체결된 경우 관계 법령에 따른 보존 기간)</td></tr>
+    </table>
+    <p>동의를 거부할 수 있으며, 거부 시 상담 신청이 제한됩니다. 외주업체에 정보를 제공해야 하는 경우 별도로 동의를 받습니다. 자세한 내용은 <a href="/privacy.html" target="_blank" rel="noopener">개인정보처리방침</a>을 확인해 주세요.</p>
+    <button class="btn btn--primary btn--block" type="button" data-close>확인</button>
+  </div>
+</div>
+
+</body>
+</html>

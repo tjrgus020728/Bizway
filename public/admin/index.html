@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>BizWay 관리자</title>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/admin/admin.css">
+<script src="/admin/admin.js" defer></script>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true"><symbol id="bw-mark" viewBox="0 0 200 160"><polygon class="lg-b" points="3,37 38,37 79,157 44,157"/><polygon class="lg-d" points="44,157 78,157 117,37 83,37"/><polygon class="lg-b" points="84,37 120,37 160,157 126,157"/><polygon class="lg-d" points="126,157 160,157 200,37 164,37"/><circle class="lg-m" cx="182" cy="14" r="13"/></symbol></svg>
+
+<div class="boot" id="boot">불러오는 중...</div>
+
+<!-- 로그인 -->
+<section class="auth" id="view-login" hidden>
+  <div class="auth__brand">
+    <a class="brand brand--light" href="/"><svg class="brand__mark" aria-hidden="true"><use href="#bw-mark"/></svg><span class="wm"><span class="wm__a">Biz</span><span class="wm__b">Way</span></span></a>
+    <div>
+      <p class="auth__eyebrow">ADMIN CONSOLE</p>
+      <h1 class="auth__title">고객과 신청 내역을<br>한 곳에서 관리합니다.</h1>
+    </div>
+    <p class="auth__foot">관리자 전용 페이지입니다. 접근 기록과 로그인 시도는 제한됩니다.</p>
+  </div>
+  <div class="auth__form-wrap">
+    <form class="auth__form" id="login-form" novalidate>
+      <h2>관리자 로그인</h2>
+      <label class="f"><span>아이디</span><input name="username" type="text" autocomplete="username" required maxlength="50"></label>
+      <label class="f"><span>비밀번호</span><input name="password" type="password" autocomplete="current-password" required maxlength="200"></label>
+      <p class="auth__err" id="login-err" role="alert"></p>
+      <button class="btn btn--primary btn--block btn--lg" type="submit">로그인</button>
+      <a class="auth__home" href="/">홈페이지로 돌아가기</a>
+    </form>
+  </div>
+</section>
+
+<!-- 비밀번호 변경 강제 -->
+<section class="auth" id="view-pw" hidden>
+  <div class="auth__brand">
+    <a class="brand brand--light" href="/"><svg class="brand__mark" aria-hidden="true"><use href="#bw-mark"/></svg><span class="wm"><span class="wm__a">Biz</span><span class="wm__b">Way</span></span></a>
+    <div>
+      <p class="auth__eyebrow">SECURITY</p>
+      <h1 class="auth__title">임시 비밀번호를<br>변경해 주세요.</h1>
+    </div>
+    <p class="auth__foot">비밀번호는 10자 이상, 영문과 숫자를 모두 포함해야 합니다.</p>
+  </div>
+  <div class="auth__form-wrap">
+    <form class="auth__form pw-form" novalidate>
+      <h2>비밀번호 변경</h2>
+      <label class="f"><span>현재(임시) 비밀번호</span><input name="current" type="password" autocomplete="current-password" required></label>
+      <label class="f"><span>새 비밀번호</span><input name="next" type="password" autocomplete="new-password" required minlength="10"></label>
+      <label class="f"><span>새 비밀번호 확인</span><input name="confirm" type="password" autocomplete="new-password" required></label>
+      <p class="auth__err" role="alert"></p>
+      <button class="btn btn--primary btn--block btn--lg" type="submit">변경하고 시작하기</button>
+      <button class="auth__home linkbtn" type="button" data-action="logout">로그아웃</button>
+    </form>
+  </div>
+</section>
+
+<!-- 관리자 앱 -->
+<div class="app" id="view-app" hidden>
+  <aside class="side">
+    <a class="brand brand--light side__brand" href="#/dashboard"><svg class="brand__mark" aria-hidden="true"><use href="#bw-mark"/></svg><span class="wm"><span class="wm__a">Biz</span><span class="wm__b">Way</span></span></a>
+    <p class="side__label">ADMIN</p>
+    <nav class="side__nav">
+      <a href="#/dashboard" data-route="dashboard">대시보드</a>
+      <a href="#/applications" data-route="applications">고객 · 신청 관리</a>
+      <a href="#/cases" data-route="cases">성공 사례</a>
+      <a href="#/faqs" data-route="faqs">FAQ</a>
+      <a href="#/account" data-route="account">계정 설정</a>
+    </nav>
+    <div class="side__foot">
+      <p class="side__user" id="side-user"></p>
+      <a class="side__link" href="/" target="_blank" rel="noopener">홈페이지 보기</a>
+      <button class="side__link linkbtn" type="button" data-action="logout">로그아웃</button>
+    </div>
+  </aside>
+  <main class="main" id="main" tabindex="-1"></main>
+</div>
+
+<div class="drawer" id="drawer" hidden>
+  <div class="drawer__dim" data-drawer-close></div>
+  <div class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <header class="drawer__head">
+      <h2 id="drawer-title"></h2>
+      <button class="drawer__x" type="button" data-drawer-close aria-label="닫기">닫기</button>
+    </header>
+    <div class="drawer__body" id="drawer-body"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

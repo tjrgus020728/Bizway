@@ -1,0 +1,15 @@
+{
+  "name": "bizway",
+  "version": "1.0.0",
+  "private": true,
+  "description": "BizWay — 정부지원사업 특화 사업화 지원 서비스 웹앱",
+  "main": "server.js",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server.js",
+    "dev": "node --disable-warning=ExperimentalWarning --watch server.js",
+    "admin:reset": "node --disable-warning=ExperimentalWarning scripts/reset-admin.js"
+  }
+}
