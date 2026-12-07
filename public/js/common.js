@@ -19,11 +19,24 @@
     return data;
   }
 
+  // 서버 없이(GitHub Pages 등) 열렸을 때 쓰는 기본 데이터
+  let defaultsPromise;
+  function defaults() {
+    if (!defaultsPromise) defaultsPromise = fetch('assets/defaults.json').then(r => r.ok ? r.json() : null).catch(() => null);
+    return defaultsPromise;
+  }
+
   let metaPromise;
   function meta() {
-    if (!metaPromise) metaPromise = api('/api/meta').catch(() => null);
+    if (!metaPromise) metaPromise = api('/api/meta').catch(() => { BW.noServer = true; return defaults(); });
     return metaPromise;
   }
+
+  // 신청 API에 닿지 못한 경우(서버 없는 미리보기 배포)인지
+  function isNoServerError(err) {
+    return BW.noServer || !err.status || err.status === 404 || err.status === 405;
+  }
+  const NO_SERVER_MSG = '온라인 신청 기능을 준비하고 있습니다. 정식 오픈 후 이용해 주세요.';
 
   function el(tag, attrs, children) {
     const n = document.createElement(tag);
@@ -154,5 +167,5 @@
     });
   }
 
-  window.BW = { api, meta, el, fillOptions, bindPhone, bindCounters, clearErrors, showErrors, collect, validateBasics, bindModals };
+  const BW = window.BW = { api, meta, defaults, isNoServerError, NO_SERVER_MSG, noServer: false, el, fillOptions, bindPhone, bindCounters, clearErrors, showErrors, collect, validateBasics, bindModals };
 })();

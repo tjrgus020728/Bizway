@@ -75,6 +75,7 @@
       startApp();
     } catch (e) {
       if (e.status === 401) showLogin();
+      else if (!e.status || e.status === 404 || e.status === 405) { $('#boot').textContent = '관리자 기능은 서버 배포 후 사용할 수 있습니다. (현재 미리보기 버전)'; }
       else { $('#boot').textContent = '관리자 페이지를 불러오지 못했습니다. 새로고침해 주세요.'; }
     }
   }

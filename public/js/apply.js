@@ -110,6 +110,7 @@
       done.hidden = false; done.focus();
       window.scrollTo({ top: 0 });
     } catch (err) {
+      if (BW.isNoServerError(err)) { msg.textContent = BW.NO_SERVER_MSG; msg.classList.add('is-error'); return; }
       const errs = err.errors || {};
       const keys = Object.keys(errs);
       if (keys.length) {

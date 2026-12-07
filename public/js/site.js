@@ -334,7 +334,7 @@
     list.textContent = '';
     m.services.filter(s => s.id !== 'etc').forEach((s, i) => {
       list.appendChild(BW.el('li', { class: 'svc reveal is-in' }, [
-        BW.el('a', { href: `/apply.html?service=${encodeURIComponent(s.id)}` }, [
+        BW.el('a', { href: `apply.html?service=${encodeURIComponent(s.id)}` }, [
           BW.el('span', { class: 'svc__no', text: String(i + 1).padStart(2, '0') }),
           BW.el('span', { class: 'svc__name', text: s.label }),
           BW.el('span', { class: 'svc__desc', text: s.desc }),
@@ -389,8 +389,10 @@
       box.appendChild(item);
     });
   }
-  BW.api('/api/faqs').then(d => renderFaq(d.items || [])).catch(() => {
-    $('#faq-list').appendChild(BW.el('p', { text: '질문 목록을 불러오지 못했습니다. 새로고침해 주세요.' }));
+  BW.api('/api/faqs').then(d => renderFaq(d.items || [])).catch(async () => {
+    const d = await BW.defaults();
+    if (d && d.faqs) renderFaq(d.faqs);
+    else $('#faq-list').appendChild(BW.el('p', { text: '질문 목록을 불러오지 못했습니다. 새로고침해 주세요.' }));
   });
 
   /* ---------------- 무료 상담 신청 ---------------- */
@@ -425,6 +427,7 @@
         done.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
         form.reset();
       } catch (err) {
+        if (BW.isNoServerError(err)) { msg.textContent = BW.NO_SERVER_MSG; msg.classList.add('is-error'); return; }
         if (err.errors && Object.keys(err.errors).length) BW.showErrors(form, err.errors);
         msg.textContent = err.message; msg.classList.add('is-error');
       } finally {

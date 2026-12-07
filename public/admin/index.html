@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>BizWay 관리자</title>
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="/admin/admin.css">
-<script src="/admin/admin.js" defer></script>
+<link rel="stylesheet" href="admin.css">
+<script src="admin.js" defer></script>
 </head>
 <body>
 <svg class="sprite" aria-hidden="true"><symbol id="bw-mark" viewBox="0 0 200 160"><polygon class="lg-b" points="3,37 38,37 79,157 44,157"/><polygon class="lg-d" points="44,157 78,157 117,37 83,37"/><polygon class="lg-b" points="84,37 120,37 160,157 126,157"/><polygon class="lg-d" points="126,157 160,157 200,37 164,37"/><circle class="lg-m" cx="182" cy="14" r="13"/></symbol></svg>
@@ -18,7 +18,7 @@
 <!-- 로그인 -->
 <section class="auth" id="view-login" hidden>
   <div class="auth__brand">
-    <a class="brand brand--light" href="/"><svg class="brand__mark" aria-hidden="true"><use href="#bw-mark"/></svg><span class="wm"><span class="wm__a">Biz</span><span class="wm__b">Way</span></span></a>
+    <a class="brand brand--light" href="../"><svg class="brand__mark" aria-hidden="true"><use href="#bw-mark"/></svg><span class="wm"><span class="wm__a">Biz</span><span class="wm__b">Way</span></span></a>
     <div>
       <p class="auth__eyebrow">ADMIN CONSOLE</p>
       <h1 class="auth__title">고객과 신청 내역을<br>한 곳에서 관리합니다.</h1>
@@ -32,7 +32,7 @@
       <label class="f"><span>비밀번호</span><input name="password" type="password" autocomplete="current-password" required maxlength="200"></label>
       <p class="auth__err" id="login-err" role="alert"></p>
       <button class="btn btn--primary btn--block btn--lg" type="submit">로그인</button>
-      <a class="auth__home" href="/">홈페이지로 돌아가기</a>
+      <a class="auth__home" href="../">홈페이지로 돌아가기</a>
     </form>
   </div>
 </section>
@@ -40,7 +40,7 @@
 <!-- 비밀번호 변경 강제 -->
 <section class="auth" id="view-pw" hidden>
   <div class="auth__brand">
-    <a class="brand brand--light" href="/"><svg class="brand__mark" aria-hidden="true"><use href="#bw-mark"/></svg><span class="wm"><span class="wm__a">Biz</span><span class="wm__b">Way</span></span></a>
+    <a class="brand brand--light" href="../"><svg class="brand__mark" aria-hidden="true"><use href="#bw-mark"/></svg><span class="wm"><span class="wm__a">Biz</span><span class="wm__b">Way</span></span></a>
     <div>
       <p class="auth__eyebrow">SECURITY</p>
       <h1 class="auth__title">임시 비밀번호를<br>변경해 주세요.</h1>
@@ -74,7 +74,7 @@
     </nav>
     <div class="side__foot">
       <p class="side__user" id="side-user"></p>
-      <a class="side__link" href="/" target="_blank" rel="noopener">홈페이지 보기</a>
+      <a class="side__link" href="../" target="_blank" rel="noopener">홈페이지 보기</a>
       <button class="side__link linkbtn" type="button" data-action="logout">로그아웃</button>
     </div>
   </aside>
