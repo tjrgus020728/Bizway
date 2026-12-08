@@ -5,7 +5,7 @@
   "description": "BizWay — 정부지원사업 특화 사업화 지원 서비스 웹앱",
   "main": "server.js",
   "engines": {
-    "node": ">=22.13.0"
+    "node": "24.x"
   },
   "scripts": {
     "start": "node --disable-warning=ExperimentalWarning server.js",
