@@ -53,7 +53,7 @@
 .doc table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 14px; border-top: 1px solid var(--ink); }
 .doc th, .doc td { border-bottom: 1px solid var(--gray-200); padding: 12px; text-align: left; vertical-align: top; }
 .doc th { background: var(--gray-50); width: 26%; }
-.doc .todo { background: #FFF6DA; padding: 1px 6px; color: #8A6400; font-weight: 600; }
+.doc .todo { color: inherit; } /* 채워야 할 빈칸 (주석에 무엇을 적을지 표시) */
 .doc__notice { margin-top: 28px; padding: 18px 20px; border: 1px solid var(--gray-200); background: var(--gray-50); font-size: 14px; color: var(--gray-600); }
 
 .nf { min-height: 70vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 80px var(--pad); }

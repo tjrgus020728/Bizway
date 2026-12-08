@@ -105,7 +105,6 @@ body.menu-open { overflow: hidden; }
 .mmenu nav a { display: block; font-size: 26px; font-weight: 700; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,.1); }
 .mmenu__actions { display: grid; gap: 10px; margin-top: 32px; }
 .mmenu__actions .btn { height: 56px; }
-.mmenu__admin { text-align: center; color: rgba(255,255,255,.55); font-size: 14px; padding: 10px; }
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
 /* ---------- 히어로 ---------- */
@@ -371,6 +370,14 @@ body.menu-open { overflow: hidden; }
 .contact__list dt { color: var(--gray-600); }
 .contact__list dd { font-weight: 800; letter-spacing: -0.01em; word-break: break-all; text-align: right; }
 .contact__list a:hover { color: var(--blue); }
+.footer__biz { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 14px; }
+.footer__biz div { display: flex; gap: 8px; }
+.footer__biz div:has(dd:empty) { display: none; }
+.footer__biz:not(:has(dd:not(:empty))) { display: none; }
+.footer__biz dt { color: rgba(255,255,255,.5); }
+.footer__biz dd { color: rgba(255,255,255,.8); }
+.footer__admin { margin-left: 16px; color: rgba(255,255,255,.4); text-decoration: underline; text-underline-offset: 3px; }
+.footer__admin:hover { color: #fff; }
 .footer__copy { margin-top: 16px; color: rgba(255,255,255,.4); font-size: 13px; }
 
 /* ---------- 모달 ---------- */
