@@ -7,7 +7,7 @@
 <meta name="description" content="모두의창업 참여자를 위한 외주업체 매칭, 프로젝트 관리, 행정서류 관리 통합 사업화 지원 서비스 BizWay">
 <meta name="theme-color" content="#0B1222">
 <meta property="og:title" content="BizWay 비즈웨이">
-<meta property="og:description" content="모두의창업 파이널 라운드를 직접 경험한 팀이 외주업체 매칭부터 행정서류까지 함께합니다.">
+<meta property="og:description" content="창업은 당신이, 복잡한 사업화는 비즈웨이가.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="css/site.css">
@@ -67,29 +67,44 @@
 
 <!-- ② 메인 -->
 <section class="hero" id="top">
-  <div class="wrap hero__body">
-    <p class="hero__kicker">모두의창업 참여자를 위한 사업화 지원</p>
-    <h1 class="hero__title">모두의창업,<br>파이널 라운드까지<br>직접 가 봤습니다.</h1>
-    <div class="hero__foot">
-      <p class="hero__sub">외주업체 선정, 제작 일정 관리, 사업비 집행 서류.<br> 직접 겪어 본 그 과정을 이제 창업자 옆에서 같이 처리합니다.</p>
-      <div class="hero__actions">
-        <a class="btn btn--primary btn--lg" href="#consult">무료 상담 신청</a>
-        <a class="btn btn--line-light btn--lg" href="apply.html">외주 신청하기</a>
-      </div>
+  <canvas class="hero__wave" id="wave" aria-hidden="true"></canvas>
+  <div class="hero__shade" aria-hidden="true"></div>
+  <div class="hero__body">
+    <p class="pill reveal"><i></i>STARTUP BUSINESS PARTNER</p>
+    <div class="hero__logo reveal" role="img" aria-label="BizWay">
+      <svg class="hero__mark" aria-hidden="true"><use href="#bw-mark"/></svg>
+      <span class="wm wm--hero"><span class="wm__a">Biz</span><span class="wm__b">Way</span></span>
+    </div>
+    <h1 class="hero__title reveal">
+      <span>창업은 당신이,</span>
+      <span class="hero__title-2">복잡한 사업화는 비즈웨이가.</span>
+    </h1>
+    <p class="hero__sub reveal">모두의창업 파이널 라운드를 직접 경험한 팀이<br class="br-m"> 외주업체 매칭부터 행정서류까지 함께합니다.</p>
+  </div>
+  <div class="hero__keywords" aria-label="제공 서비스">
+    <div class="marquee">
+      <ul class="marquee__track">
+        <li>제품 디자인</li><li>시제품 제작</li><li>3D 설계</li><li>패키지 제작</li><li>웹 개발</li><li>행정서류 관리</li>
+      </ul>
+      <ul class="marquee__track" aria-hidden="true">
+        <li>제품 디자인</li><li>시제품 제작</li><li>3D 설계</li><li>패키지 제작</li><li>웹 개발</li><li>행정서류 관리</li>
+      </ul>
     </div>
   </div>
+  <a class="hero__scroll" href="#services">SCROLL</a>
 </section>
 
 <!-- ③ 핵심 서비스 -->
 <section class="sec sec--white" id="services">
   <div class="wrap">
     <div class="sec-head">
-      <h2 class="sec-title reveal">비즈웨이가 하는 일</h2>
-      <p class="sec-desc reveal">업체를 찾고, 제작을 챙기고, 서류를 맞추는 일.<br>창업자가 따로따로 처리하던 일을 한 번에 맡습니다.</p>
+      <h2 class="sec-title reveal">사업화의 세 가지 과정을<br>하나로 연결합니다.</h2>
+      <p class="sec-desc reveal">업체 선정부터 제작 관리, 사업비 집행 서류까지<br>창업자가 따로 챙기던 일을 한 흐름으로 처리합니다.</p>
     </div>
     <div class="cols3">
       <article class="col reveal">
-        <h3 class="col__title">외주업체 매칭</h3>
+        <p class="col__no">01 <small>외주업체 매칭</small></p>
+        <h3 class="col__title">맞는 업체를 찾아드립니다.</h3>
         <p class="col__desc">아이템과 예산, 일정에 맞는 전문 외주업체를 선정하고 비교견적과 제작 조건을 함께 검토합니다.</p>
         <ul class="dash">
           <li>전문업체 선정 · 비교견적</li>
@@ -97,7 +112,8 @@
         </ul>
       </article>
       <article class="col reveal">
-        <h3 class="col__title">프로젝트 관리</h3>
+        <p class="col__no">02 <small>프로젝트 관리</small></p>
+        <h3 class="col__title">끝까지 챙깁니다.</h3>
         <p class="col__desc">업체와의 소통부터 제작 일정, 중간 검수와 수정 요청까지 창업자 대신 프로젝트 전 과정을 관리합니다.</p>
         <ul class="dash">
           <li>업체 소통 · 제작 일정 관리</li>
@@ -105,7 +121,8 @@
         </ul>
       </article>
       <article class="col reveal">
-        <h3 class="col__title">행정서류 관리</h3>
+        <p class="col__no">03 <small>행정서류 관리</small></p>
+        <h3 class="col__title">서류까지 준비합니다.</h3>
         <p class="col__desc">견적서, 계약서, 거래명세서, 결과보고서 등 실제 거래와 사업비 집행에 필요한 서류 작성을 지원합니다.</p>
         <ul class="dash">
           <li>견적서 · 계약서 · 거래명세서</li>
@@ -115,7 +132,7 @@
     </div>
     <div class="cta-row reveal">
       <div>
-        <p class="cta-row__title">어디서부터 맡겨야 할지 모르겠다면, 상담에서 같이 정리해 드립니다.</p>
+        <p class="cta-row__title">외주 선정부터 서류 정리까지, 창업자는 아이템에만 집중하세요.</p>
         <p class="cta-row__note">* 정부지원사업 사업비 집행 가능 여부는 각 사업의 운영 지침에 따라 확인합니다.</p>
       </div>
       <a class="btn btn--primary btn--lg" href="#consult">무료 상담 신청</a>
@@ -127,17 +144,20 @@
 <section class="sec sec--white sec--tight" id="outsourcing">
   <div class="wrap">
     <div class="sec-head">
-      <h2 class="sec-title reveal">맡길 수 있는 외주</h2>
-      <p class="sec-desc reveal">필요한 작업을 고르고 요구사항을 남기면<br>담당자가 맞는 업체와 견적을 안내합니다.</p>
+      <div>
+        <p class="eyebrow">OUTSOURCING</p>
+        <h2 class="sec-title reveal">필요한 외주를<br>한 곳에서 신청하세요.</h2>
+      </div>
+      <p class="sec-desc reveal">서비스를 선택하고 제작 요구사항을 남기면<br>담당자가 업체 매칭과 견적을 안내드립니다.</p>
     </div>
     <ol class="svc-list" id="svc-list">
       <!-- site.js가 /api/meta 기준으로 채움. JS 미동작 시 아래 기본 목록 표시 -->
-      <li class="svc"><a href="apply.html?service=product-design"><span class="svc__name">제품 디자인</span><span class="svc__desc">제품 외형, 컬러·소재(CMF), 사용성을 고려한 제품 디자인</span><span class="svc__go">신청하기</span></a></li>
-      <li class="svc"><a href="apply.html?service=prototype"><span class="svc__name">시제품 제작</span><span class="svc__desc">3D 프린팅, CNC 가공, 목업 등 검증용 시제품 제작</span><span class="svc__go">신청하기</span></a></li>
-      <li class="svc"><a href="apply.html?service=3d-design"><span class="svc__name">3D 설계</span><span class="svc__desc">시제품과 양산을 위한 3D 모델링 및 도면 작업</span><span class="svc__go">신청하기</span></a></li>
-      <li class="svc"><a href="apply.html?service=package"><span class="svc__name">패키지 제작</span><span class="svc__desc">패키지 디자인부터 인쇄·제작까지</span><span class="svc__go">신청하기</span></a></li>
-      <li class="svc"><a href="apply.html?service=web"><span class="svc__name">웹 개발</span><span class="svc__desc">브랜드 홈페이지, 랜딩페이지, 간단한 웹 서비스 개발</span><span class="svc__go">신청하기</span></a></li>
-      <li class="svc"><a href="apply.html?service=documents"><span class="svc__name">행정서류 관리</span><span class="svc__desc">견적서, 계약서, 거래명세서, 결과보고서 작성 지원</span><span class="svc__go">신청하기</span></a></li>
+      <li class="svc"><a href="apply.html?service=product-design"><span class="svc__no">01</span><span class="svc__name">제품 디자인</span><span class="svc__desc">제품 외형, 컬러·소재(CMF), 사용성을 고려한 제품 디자인</span><span class="svc__go">신청하기</span></a></li>
+      <li class="svc"><a href="apply.html?service=prototype"><span class="svc__no">02</span><span class="svc__name">시제품 제작</span><span class="svc__desc">3D 프린팅, CNC 가공, 목업 등 검증용 시제품 제작</span><span class="svc__go">신청하기</span></a></li>
+      <li class="svc"><a href="apply.html?service=3d-design"><span class="svc__no">03</span><span class="svc__name">3D 설계</span><span class="svc__desc">시제품과 양산을 위한 3D 모델링 및 도면 작업</span><span class="svc__go">신청하기</span></a></li>
+      <li class="svc"><a href="apply.html?service=package"><span class="svc__no">04</span><span class="svc__name">패키지 제작</span><span class="svc__desc">패키지 디자인부터 인쇄·제작까지</span><span class="svc__go">신청하기</span></a></li>
+      <li class="svc"><a href="apply.html?service=web"><span class="svc__no">05</span><span class="svc__name">웹 개발</span><span class="svc__desc">브랜드 홈페이지, 랜딩페이지, 간단한 웹 서비스 개발</span><span class="svc__go">신청하기</span></a></li>
+      <li class="svc"><a href="apply.html?service=documents"><span class="svc__no">06</span><span class="svc__name">행정서류 관리</span><span class="svc__desc">견적서, 계약서, 거래명세서, 결과보고서 작성 지원</span><span class="svc__go">신청하기</span></a></li>
     </ol>
     <div class="svc-foot">
       <a class="btn btn--dark btn--lg" href="apply.html">외주 신청하기</a>
@@ -149,34 +169,51 @@
 <section class="sec sec--navy" id="process">
   <div class="wrap">
     <div class="sec-head">
-      <h2 class="sec-title reveal">진행 순서</h2>
-      <p class="sec-desc sec-desc--light reveal">상담부터 납품까지, 단계마다 저희가 하는 일입니다.</p>
+      <div>
+        <p class="eyebrow eyebrow--line">PROCESS</p>
+        <h2 class="sec-title reveal">외주 신청부터 결과물 납품까지<br>한 흐름으로 이어집니다.</h2>
+      </div>
+      <p class="sec-desc sec-desc--light reveal">창업자가 따로 챙기던 일을 비즈웨이가 단계별로 관리합니다.</p>
     </div>
-    <ol class="flow">
-      <li class="flow__i reveal"><span class="flow__no">1</span><h3 class="flow__name">상담 신청</h3><p class="flow__desc">참여 중인 지원사업과 라운드, 필요한 작업을 듣고 이번 라운드 안에 해야 할 일과 일정을 정리합니다.</p></li>
-      <li class="flow__i reveal"><span class="flow__no">2</span><h3 class="flow__name">업체 매칭</h3><p class="flow__desc">작업 분야와 일정, 예산에 맞는 업체 후보를 추리고 포트폴리오와 납기를 비교해 드립니다. 고르는 건 창업자입니다.</p></li>
-      <li class="flow__i reveal"><span class="flow__no">3</span><h3 class="flow__name">견적 · 계약</h3><p class="flow__desc">견적을 같은 기준으로 비교하고 작업 범위, 납기, 수정 횟수, 검수 기준을 계약서에 적습니다.</p></li>
-      <li class="flow__i reveal"><span class="flow__no">4</span><h3 class="flow__name">제작 관리</h3><p class="flow__desc">업체 연락은 저희가 맡습니다. 일정이 밀리지 않는지, 중간 결과물이 요청대로 나오는지 확인합니다.</p></li>
-      <li class="flow__i reveal"><span class="flow__no">5</span><h3 class="flow__name">서류 관리</h3><p class="flow__desc">견적서, 계약서, 거래명세서, 결과보고서처럼 사업비 집행에 필요한 서류를 거래 단계에 맞춰 준비합니다.</p></li>
-      <li class="flow__i reveal"><span class="flow__no">6</span><h3 class="flow__name">검수 · 납품</h3><p class="flow__desc">계약 때 정한 기준으로 결과물을 확인하고, 원본 파일과 서류를 정리해 넘겨 드립니다.</p></li>
-    </ol>
-    <div class="flow__cta"><a class="btn btn--line-light btn--lg" href="#consult">무료 상담 신청</a></div>
+
+    <div class="ptabs" role="tablist" aria-label="이용 프로세스">
+      <button class="ptab is-active" role="tab" id="ptab-0" aria-selected="true" aria-controls="ppanel" data-i="0"><span class="ptab__bar"><i></i></span><span class="ptab__no">01</span><span class="ptab__name">상담 신청</span></button>
+      <button class="ptab" role="tab" id="ptab-1" aria-selected="false" aria-controls="ppanel" data-i="1" tabindex="-1"><span class="ptab__bar"><i></i></span><span class="ptab__no">02</span><span class="ptab__name">업체 매칭</span></button>
+      <button class="ptab" role="tab" id="ptab-2" aria-selected="false" aria-controls="ppanel" data-i="2" tabindex="-1"><span class="ptab__bar"><i></i></span><span class="ptab__no">03</span><span class="ptab__name">견적·계약</span></button>
+      <button class="ptab" role="tab" id="ptab-3" aria-selected="false" aria-controls="ppanel" data-i="3" tabindex="-1"><span class="ptab__bar"><i></i></span><span class="ptab__no">04</span><span class="ptab__name">제작 관리</span></button>
+      <button class="ptab" role="tab" id="ptab-4" aria-selected="false" aria-controls="ppanel" data-i="4" tabindex="-1"><span class="ptab__bar"><i></i></span><span class="ptab__no">05</span><span class="ptab__name">서류 관리</span></button>
+      <button class="ptab" role="tab" id="ptab-5" aria-selected="false" aria-controls="ppanel" data-i="5" tabindex="-1"><span class="ptab__bar"><i></i></span><span class="ptab__no">06</span><span class="ptab__name">검수·납품</span></button>
+    </div>
+
+    <div class="ppanel" id="ppanel" role="tabpanel" aria-labelledby="ptab-0">
+      <div class="ppanel__text">
+        <p class="ppanel__step" id="p-step">STEP 01</p>
+        <h3 class="ppanel__title" id="p-title"></h3>
+        <p class="ppanel__desc" id="p-desc"></p>
+        <ul class="ppanel__points" id="p-points"></ul>
+        <a class="btn btn--line-light btn--lg" href="#consult" id="p-cta">상담 신청하기</a>
+      </div>
+      <div class="ppanel__visual">
+        <div class="mock" id="p-visual" aria-hidden="true"></div>
+        <p class="mock__caption">* 업무 흐름을 설명하기 위한 예시 화면입니다.</p>
+      </div>
+    </div>
   </div>
 </section>
 
 <!-- ⑤ 성과 및 성공 사례 -->
 <section class="sec sec--white" id="cases">
   <div class="wrap">
-    <h2 class="sec-title reveal">지금까지 해 온 일</h2>
+    <h2 class="sec-title reveal">실제 창업지원사업 경험으로 증명합니다.</h2>
     <div class="stats">
       <div class="stat reveal">
-        <p class="stat__label">모두의창업</p>
-        <p class="stat__value">파이널 라운드</p>
+        <p class="stat__label">파이널 라운드</p>
+        <p class="stat__value">FINAL ROUND</p>
         <p class="stat__note">모두의창업 파이널 라운드 진출 경험</p>
       </div>
       <div class="stat reveal">
-        <p class="stat__label">외주용역 · 서류 작업</p>
-        <p class="stat__value">1 · 2라운드</p>
+        <p class="stat__label">라운드별 지원</p>
+        <p class="stat__value">1R · 2R</p>
         <p class="stat__note">단계별 사업화 및 지원금 집행 경험<br>1·2라운드 외주용역부터 서류 작업까지 다수 진행</p>
       </div>
     </div>
@@ -195,8 +232,9 @@
 <section class="sec sec--gray" id="about">
   <div class="wrap about">
     <div class="about__lead">
-      <h2 class="sec-title reveal">비즈웨이를 만든 이유</h2>
-      <p class="about__body reveal">모두의창업을 파이널 라운드까지 거치면서, 사업화 과정에는 창업자가 혼자 챙겨야 하는 일이 생각보다 많다는 걸 알게 됐습니다. 맞는 업체를 고르고, 일정을 맞추고, 집행 서류를 준비하는 일입니다. 비즈웨이는 그 일을 창업자 옆에서 같이 처리하려고 만들었습니다.</p>
+      <p class="eyebrow">ABOUT BIZWAY</p>
+      <h2 class="sec-title reveal">창업자가<br>창업에만 집중할 수 있도록.</h2>
+      <p class="about__body reveal">비즈웨이는 정부지원사업에 참여하는 창업자가 외주업체 선정, 제작 일정 관리, 사업비 집행 서류 작성에 쓰는 시간을 줄이기 위해 만든 사업화 지원 서비스입니다. 모두의창업 참여 과정에서 쌓은 경험을 바탕으로 사업화 실무를 창업자 곁에서 함께 처리합니다.</p>
     </div>
     <dl class="about__list">
       <div class="reveal"><dt>독립적인 지원 서비스</dt><dd>비즈웨이는 모두의창업 공식 운영기관이 아닌 독립적인 사업화 지원 서비스입니다.</dd></div>
@@ -210,13 +248,13 @@
 <section class="consult" id="consult">
   <div class="consult__left">
     <div class="consult__left-in">
-      <h2 class="consult__title reveal">어디서부터 시작할지<br>같이 정리해 드립니다.</h2>
-      <p class="consult__sub reveal">상담에서는 이런 걸 같이 봅니다.</p>
+      <h2 class="consult__title reveal">사업화의 시작,<br>무엇이 필요한지<br>먼저 확인해 보세요.</h2>
+      <p class="consult__sub reveal">상담에서는 이런 내용을 함께 확인합니다.</p>
       <ol class="consult__list">
-        <li>지원사업 단계와 남은 집행 일정</li>
-        <li>필요한 외주 범위와 적합한 업체 유형</li>
-        <li>예산 안에서 가능한 제작 조건</li>
-        <li>집행에 필요한 행정서류 목록</li>
+        <li><span>01</span>지원사업 단계와 남은 집행 일정</li>
+        <li><span>02</span>필요한 외주 범위와 적합한 업체 유형</li>
+        <li><span>03</span>예산 안에서 가능한 제작 조건</li>
+        <li><span>04</span>집행에 필요한 행정서류 목록</li>
       </ol>
       <p class="consult__alt"><strong>제작할 내용이 정해져 있나요?</strong> <a href="apply.html">외주 신청 바로가기 &gt;</a></p>
     </div>
