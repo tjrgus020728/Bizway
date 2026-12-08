@@ -231,7 +231,7 @@ function route(method, pattern, handler) {
 
 // 공개 API
 route('GET', '/api/meta', (req, res) => {
-  json(res, 200, { services: OPTIONS.SERVICES, programs: OPTIONS.PROGRAMS, rounds: OPTIONS.ROUNDS, budgets: OPTIONS.BUDGETS, statuses: OPTIONS.STATUSES });
+  json(res, 200, { services: OPTIONS.SERVICES, programs: OPTIONS.PROGRAMS, rounds: OPTIONS.ROUNDS, statuses: OPTIONS.STATUSES });
 }, true);
 
 route('GET', '/api/faqs', (req, res) => {
