@@ -364,12 +364,6 @@ body.menu-open { overflow: hidden; }
 .footer__contact { margin-top: 20px; color: rgba(255,255,255,.75); }
 .footer__contact a { color: #fff; font-weight: 600; }
 .footer__contact a:hover { text-decoration: underline; }
-.contact { animation: fadeUp .6s var(--ease); }
-.contact__list { margin-top: 32px; border-top: 1px solid var(--ink); }
-.contact__list div { display: flex; justify-content: space-between; gap: 16px; padding: 22px 0; border-bottom: 1px solid var(--gray-200); }
-.contact__list dt { color: var(--gray-600); }
-.contact__list dd { font-weight: 800; letter-spacing: -0.01em; word-break: break-all; text-align: right; }
-.contact__list a:hover { color: var(--blue); }
 .footer__biz { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 14px; }
 .footer__biz div { display: flex; gap: 8px; }
 .footer__biz div:has(dd:empty) { display: none; }

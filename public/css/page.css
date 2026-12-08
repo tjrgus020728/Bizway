@@ -68,6 +68,3 @@
   .doc th { width: 34%; }
 }
 
-/* 서버 없는 미리보기에서 외주 신청 상단 안내 */
-.apply__notice { margin-top: 24px; padding: 16px 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--gray-200); font-size: 15px; color: var(--gray-700); line-height: 1.7; }
-.apply__notice a { color: var(--ink); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
