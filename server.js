@@ -185,7 +185,7 @@ function serializeApp(r) {
     id: r.id, receiptNo: r.receipt_no, type: r.type, typeLabel: OPTIONS.TYPES[r.type],
     name: r.name, phone: r.phone, email: r.email, program: r.program, round: r.round,
     services: JSON.parse(r.services || '[]'), message: r.message, item_name: r.item_name,
-    requirements: r.requirements, schedule: r.schedule, budget: r.budget, reference_url: r.reference_url,
+    requirements: r.requirements, schedule: r.schedule, budget: r.budget, grant: r.grant_amount, reference_url: r.reference_url,
     status: r.status, consentPrivacy: !!r.consent_privacy, consentMarketing: !!r.consent_marketing,
     consentAt: r.consent_at, createdAt: r.created_at, updatedAt: r.updated_at
   };
@@ -231,7 +231,7 @@ function route(method, pattern, handler) {
 
 // 공개 API
 route('GET', '/api/meta', (req, res) => {
-  json(res, 200, { services: OPTIONS.SERVICES, programs: OPTIONS.PROGRAMS, rounds: OPTIONS.ROUNDS, budgets: OPTIONS.BUDGETS, statuses: OPTIONS.STATUSES });
+  json(res, 200, { services: OPTIONS.SERVICES, programs: OPTIONS.PROGRAMS, rounds: OPTIONS.ROUNDS, budgets: OPTIONS.BUDGETS, grants: OPTIONS.GRANTS, statuses: OPTIONS.STATUSES });
 }, true);
 
 route('GET', '/api/faqs', (req, res) => {
@@ -258,11 +258,11 @@ route('POST', '/api/applications', async (req, res) => {
   const t = nowIso();
   const receipt = makeReceiptNo();
   db.prepare(`INSERT INTO applications
-    (receipt_no, type, name, phone, email, program, round, services, message, item_name, requirements, schedule, budget, reference_url,
+    (receipt_no, type, name, phone, email, program, round, services, message, item_name, requirements, schedule, budget, grant_amount, reference_url,
      status, consent_privacy, consent_marketing, consent_at, created_at, updated_at)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '신규 접수', 1, ?, ?, ?, ?)`).run(
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '신규 접수', 1, ?, ?, ?, ?)`).run(
     receipt, value.type, value.name, value.phone, value.email, value.program, value.round, JSON.stringify(value.services),
-    value.message || '', value.item_name || '', value.requirements || '', value.schedule || '', value.budget || '', value.reference_url || '',
+    value.message || '', value.item_name || '', value.requirements || '', value.schedule || '', value.budget || '', value.grant || '', value.reference_url || '',
     value.consent_marketing ? 1 : 0, t, t, t);
   json(res, 201, { ok: true, receiptNo: receipt });
 });
@@ -376,10 +376,11 @@ route('PATCH', '/api/admin/applications/:id', async (req, res, { params }) => {
   const body = await readBody(req);
   const { value, errors } = validateApplication(body, { partial: true });
   if (Object.keys(errors).length) throw new HttpError(422, '입력값을 확인해 주세요.', { errors });
-  const cols = ['name', 'phone', 'email', 'program', 'round', 'services', 'message', 'item_name', 'requirements', 'schedule', 'budget', 'reference_url', 'status'];
+  const cols = ['name', 'phone', 'email', 'program', 'round', 'services', 'message', 'item_name', 'requirements', 'schedule', 'budget', 'grant', 'reference_url', 'status'];
+  const COLUMN = { grant: 'grant_amount' };
   const sets = [];
   const args = [];
-  for (const c of cols) if (c in value) { sets.push(`${c} = ?`); args.push(c === 'services' ? JSON.stringify(value[c]) : value[c]); }
+  for (const c of cols) if (c in value) { sets.push(`${COLUMN[c] || c} = ?`); args.push(c === 'services' ? JSON.stringify(value[c]) : value[c]); }
   if (sets.length) {
     sets.push('updated_at = ?'); args.push(nowIso());
     db.prepare(`UPDATE applications SET ${sets.join(', ')} WHERE id = ?`).run(...args, params.id);
