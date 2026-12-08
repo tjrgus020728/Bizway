@@ -348,13 +348,9 @@
   function renderCases(items) {
     const box = $('#pf-list');
     box.textContent = '';
-    if (!items.length) {
-      const fields = [['창업 아이템명', '아이템 이름'], ['제품 사진', '결과물 이미지'], ['지원 업무', '외주 · 서류 범위'], ['진행 과정', '단계별 진행 내용'], ['최종 성과', '라운드 결과 등']];
-      const dl = BW.el('dl', { class: 'pf__empty' }, fields.map(([a, b]) => BW.el('div', null, [BW.el('dt', { text: a }), BW.el('dd', { text: b })])));
-      box.appendChild(dl);
-      box.appendChild(BW.el('p', { class: 'pf__empty-msg', text: '진행 사례를 정리하고 있습니다. 고객 동의를 받은 실제 사례부터 순차적으로 공개합니다.' }));
-      return;
-    }
+    // 공개할 사례가 없으면 포트폴리오 영역을 통째로 숨긴다 (빈 틀을 보여주지 않음)
+    $('#pf').hidden = !items.length;
+    if (!items.length) return;
     items.forEach(c => {
       const img = c.image
         ? BW.el('div', { class: 'case__img' }, [BW.el('img', { src: c.image, alt: `${c.title} 제품 사진`, loading: 'lazy' })])

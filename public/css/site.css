@@ -252,7 +252,7 @@ body.menu-open { overflow: hidden; }
 .mock__btn { height: 32px; padding: 0 16px; border-radius: 4px; background: var(--blue); color: #fff; font-weight: 700; display: inline-flex; align-items: center; }
 
 /* ---------- 성과 ---------- */
-.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(32px, 4vw, 64px); margin-top: clamp(56px, 6vw, 90px); }
+.stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(32px, 4vw, 64px); margin-top: clamp(56px, 6vw, 90px); }
 .stat { border-top: 1px solid var(--gray-200); position: relative; padding-top: clamp(36px, 3.4vw, 48px); }
 .stat::before { content: ""; position: absolute; left: 0; top: -1px; width: 32px; height: 2px; background: var(--ink); }
 .stat__label { font-size: clamp(16px, 1.25vw, 20px); color: var(--gray-700); }
@@ -275,12 +275,6 @@ body.menu-open { overflow: hidden; }
 .case__dl dt { color: var(--gray-500); font-weight: 600; }
 .case__dl dd { color: var(--gray-700); white-space: pre-line; }
 .case__dl .is-result dd { color: var(--ink); font-weight: 700; }
-.pf__empty { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(5, 1fr); border: 1px solid var(--gray-200); }
-.pf__empty div { padding: 26px 22px; border-right: 1px solid var(--gray-200); }
-.pf__empty div:last-child { border-right: 0; }
-.pf__empty dt { font-size: 13px; font-weight: 700; color: var(--ink); }
-.pf__empty dd { margin-top: 8px; font-size: 13px; color: var(--gray-500); }
-.pf__empty-msg { grid-column: 1 / -1; margin-top: 18px; color: var(--gray-600); font-size: 15px; }
 
 /* ---------- 회사 소개 ---------- */
 .about { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(40px, 7vw, 120px); align-items: start; }
@@ -448,9 +442,6 @@ body.menu-open { overflow: hidden; }
   .stat__value { font-size: 44px; }
   .pf__head { flex-direction: column; gap: 6px; }
   .pf__list { grid-template-columns: 1fr; }
-  .pf__empty { grid-template-columns: 1fr; }
-  .pf__empty div { border-right: 0; border-bottom: 1px solid var(--gray-200); display: grid; grid-template-columns: 96px 1fr; gap: 12px; padding: 16px 18px; }
-  .pf__empty dd { margin: 0; }
   .about__list div { grid-template-columns: 1fr; gap: 6px; }
   .field-row { grid-template-columns: 1fr; gap: 0; }
   .chip span { height: 40px; padding: 0 14px; }
