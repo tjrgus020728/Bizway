@@ -395,6 +395,8 @@
   const form = $('#consult-form');
   const done = $('#consult-done');
   if (form) {
+    // 서버가 없는 미리보기(GitHub Pages)에서는 신청서 대신 연락처를 보여준다
+    BW.meta().then(() => { if (BW.noServer) { form.hidden = true; $('#consult-contact').hidden = false; } });
     BW.fillOptions(form);
     BW.bindPhone($('#c-phone'));
     BW.bindCounters(form);

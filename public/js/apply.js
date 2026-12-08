@@ -21,6 +21,7 @@
   BW.bindModals();
 
   BW.meta().then(m => {
+    if (BW.noServer) $('#apply-notice').hidden = false;
     if (!m) { msg.textContent = '서비스 목록을 불러오지 못했습니다. 새로고침해 주세요.'; msg.classList.add('is-error'); return; }
     services = m.services;
     const box = $('#svc-pick');
