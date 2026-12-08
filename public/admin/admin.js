@@ -312,7 +312,7 @@
       fld('이메일', inp('email', a.email, 'email', 100), false, 'email'),
       fld('참여 지원사업', select('program', META.programs, a.program), false, 'program'),
       fld('진행 라운드', select('round', META.rounds, a.round), false, 'round'),
-      fld('지원금 규모', select('grant', META.grants || [], a.grant, '미입력'), false, 'grant'),
+      fld('지원금 규모', inp('grant', a.grant, 'text', 30), false, 'grant'),
       fld('예상 예산', select('budget', META.budgets, a.budget, '미입력'), false, 'budget'),
       h('div', { class: 'f full' }, h('span', { text: '신청 서비스' }), svcBox, h('em', { class: 'err', 'data-err': 'services' })),
       fld('창업 아이템명', inp('item_name', a.item_name, 'text', 60), false, 'item_name'),
