@@ -432,7 +432,7 @@
       fld('창업 아이템명 *', h('input', { name: 'title', value: c.title, maxlength: '80', required: true }), 'title', false),
       fld('지원사업 · 구분', h('input', { name: 'program', value: c.program, maxlength: '60', placeholder: 'ex) 모두의창업 로컬트랙 · 파이널 라운드' }), 'program', false),
       h('div', { class: 'f full' }, h('span', { text: '제품 사진' }), h('div', { class: 'img-pick' }, preview, h('div', null, file, h('p', { class: 'consent-info', text: 'PNG · JPG · WEBP, 긴 변 1600px로 자동 조정됩니다.' }), removeBtn)), h('em', { class: 'err', 'data-err': 'image' })),
-      fld('지원 업무', h('textarea', { name: 'tasks', rows: '3', maxlength: '1000', value: c.tasks, placeholder: 'ex) 제품 디자인 · 시제품 제작 외주 매칭, 집행 서류 작성' }), 'tasks'),
+      fld('지원 업무', h('textarea', { name: 'tasks', rows: '3', maxlength: '1000', value: c.tasks, placeholder: 'ex) 제품 디자인 · 시제품 제작 외주 매칭, 집행 서류 발행' }), 'tasks'),
       fld('진행 과정', h('textarea', { name: 'process', rows: '4', maxlength: '2000', value: c.process, placeholder: '단계별 진행 내용을 적어 주세요.' }), 'process'),
       fld('최종 성과', h('textarea', { name: 'result', rows: '2', maxlength: '1000', value: c.result, placeholder: 'ex) 로컬트랙 파이널 라운드 진출' }), 'result'),
       h('div', { class: 'f' }, h('span', { text: '노출' }), h('label', { class: 'switch' }, h('input', { type: 'checkbox', name: 'published', checked: c.published }), '홈페이지에 공개')),

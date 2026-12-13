@@ -200,8 +200,8 @@
     },
     {
       title: '사업비 집행에 필요한 서류를<br>함께 준비합니다.',
-      desc: '견적서, 계약서, 거래명세서, 결과보고서 등 실제 거래 단계에 맞춰 필요한 서류를 작성하고 정리합니다.',
-      points: ['단계별 필요 서류 정리', '거래 증빙 서류 작성 지원', '지원사업 지침 기준 확인'],
+      desc: '견적서, 계약서, 거래명세서, 검수확인서 등 거래 단계에 맞춰 공급자 서류를 발행하고, 제출할 증빙을 정리합니다.',
+      points: ['단계별 필요 서류 정리', '공급자 서류 발행', '지원사업 지침 기준 확인'],
       main: `
         <div class="mock__top"><p class="mock__h">행정서류</p><span class="mock__tag">3 / 5 준비</span></div>
         <div class="mock__panel">
@@ -211,7 +211,7 @@
             <li>${ck(true, '계약서')}<span class="mock__tag mock__tag--mint">완료</span></li>
             <li>${ck(true, '거래명세서')}<span class="mock__tag mock__tag--mint">완료</span></li>
             <li>${ck(false, '세금계산서 (업체 발행)')}<span class="mock__tag">발행 예정</span></li>
-            <li>${ck(false, '결과보고서')}<span class="mock__tag mock__tag--gray">납품 후 작성</span></li>
+            <li>${ck(false, '검수확인서')}<span class="mock__tag mock__tag--gray">납품 시 발행</span></li>
           </ul>
         </div>
         <p class="mock__muted">제출 서류와 양식은 해당 지원사업의 지침을 기준으로 확인합니다.</p>`
