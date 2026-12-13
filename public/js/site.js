@@ -387,29 +387,49 @@
     document.addEventListener('focusout', () => { mcta.hidden = false; });
   }
 
-  /* ---------------- 포트폴리오 ---------------- */
+  /* ---------------- 진행 사례 (옆으로 흐르는 띠) ---------------- */
+  // 서버가 있으면 관리자에서 공개한 사례, 없으면 assets/defaults.json의 cases를 쓴다.
+  // placeholder: true 인 사례는 내용 없이 형식만 보여 준다.
+  function caseCard(c, n, hidden) {
+    const empty = !!c.placeholder;
+    const no = `사례 ${String(n).padStart(2, '0')}`;
+    const img = c.image
+      ? BW.el('div', { class: 'case__img' }, [BW.el('img', { src: c.image, alt: hidden ? '' : `${c.title} 사진`, loading: 'lazy' })])
+      : BW.el('div', { class: 'case__img case__img--empty' }, [BW.el('span', { text: no })]);
+    const rows = [['지원 업무', c.tasks], ['진행 과정', c.process], ['결과', c.result, 'is-result']]
+      .filter(r => r[1] || (empty && r[0] !== '진행 과정'))
+      .map(([k, v, cls]) => BW.el('div', { class: cls || '' }, [BW.el('dt', { text: k }), BW.el('dd', { text: v || '내용 준비 중' })]));
+    const attrs = { class: 'case' + (empty ? ' case--empty' : '') };
+    if (hidden) { attrs['aria-hidden'] = 'true'; }
+    const card = BW.el('article', attrs, [
+      img,
+      BW.el('p', { class: 'case__tag', text: c.program || '지원사업 · 라운드' }),
+      BW.el('h3', { class: 'case__title', text: c.title || '아이템 이름' }),
+      BW.el('dl', { class: 'case__dl' }, rows)
+    ]);
+    if (hidden) card.querySelectorAll('a, button').forEach(n => { n.tabIndex = -1; });
+    return card;
+  }
   function renderCases(items) {
+    const flow = $('#pf-flow');
     const box = $('#pf-list');
     box.textContent = '';
-    // 공개할 사례가 없으면 포트폴리오 영역을 통째로 숨긴다 (빈 틀을 보여주지 않음)
-    $('#pf').hidden = !items.length;
-    if (!items.length) return;
-    items.forEach(c => {
-      const img = c.image
-        ? BW.el('div', { class: 'case__img' }, [BW.el('img', { src: c.image, alt: `${c.title} 제품 사진`, loading: 'lazy' })])
-        : BW.el('div', { class: 'case__img case__img--empty', text: '이미지 준비 중' });
-      const rows = [['지원 업무', c.tasks], ['진행 과정', c.process], ['최종 성과', c.result, 'is-result']]
-        .filter(r => r[1])
-        .map(([k, v, cls]) => BW.el('div', { class: cls || '' }, [BW.el('dt', { text: k }), BW.el('dd', { text: v })]));
-      box.appendChild(BW.el('article', { class: 'case reveal is-in' }, [
-        img,
-        c.program ? BW.el('p', { class: 'case__tag', text: c.program }) : null,
-        BW.el('h3', { class: 'case__title', text: c.title }),
-        BW.el('dl', { class: 'case__dl' }, rows)
-      ]));
-    });
+    const show = items.length > 0;
+    $('#pf').hidden = !show;
+    flow.hidden = !show;
+    if (!show) return;
+    items.forEach((c, i) => box.appendChild(caseCard(c, i + 1, false)));
+    // 끊김 없이 이어지도록 한 벌 더 붙인다 (보조기기에는 숨김)
+    const loop = !reduceMotion && items.length > 1;
+    flow.classList.toggle('is-static', !loop);
+    if (loop) {
+      items.forEach((c, i) => box.appendChild(caseCard(c, i + 1, true)));
+      box.style.setProperty('--flow-dur', `${Math.max(24, items.length * 8)}s`);
+    }
   }
-  BW.api('/api/cases').then(d => renderCases(d.items || [])).catch(() => renderCases([]));
+  BW.api('/api/cases')
+    .then(d => renderCases(d.items || []))
+    .catch(async () => { const d = await BW.defaults(); renderCases((d && d.cases) || []); });
 
   /* ---------------- FAQ ---------------- */
   function renderFaq(items) {
