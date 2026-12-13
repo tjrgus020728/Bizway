@@ -5,6 +5,17 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  const SVC_ICON = { 'product-design': 'ic-design', prototype: 'ic-proto', '3d-design': 'ic-3d', package: 'ic-package', web: 'ic-web', documents: 'ic-doc-check' };
+  function icon(id, cls) {
+    const svg = document.createElementNS(SVG_NS, 'svg');
+    if (cls) svg.setAttribute('class', cls);
+    svg.setAttribute('aria-hidden', 'true');
+    const use = document.createElementNS(SVG_NS, 'use');
+    use.setAttribute('href', '#' + id);
+    svg.appendChild(use);
+    return svg;
+  }
 
   /* ---------------- 네비게이션 ---------------- */
   const nav = $('#nav');
@@ -31,7 +42,8 @@
 
   // 현재 섹션 표시
   const links = $$('.nav__menu a');
-  const sections = links.map(a => $(a.getAttribute('href'))).filter(Boolean);
+  // 메뉴에 없는 구간(히어로·상담·FAQ)에 들어가면 표시를 지운다
+  const sections = $$('main > section[id]');
   if ('IntersectionObserver' in window) {
     const spy = new IntersectionObserver(entries => {
       entries.forEach(en => {
@@ -42,6 +54,8 @@
   }
 
   /* ---------------- 등장 애니메이션 ---------------- */
+  // .js가 붙어야만 .reveal을 숨긴다. 스크립트가 실패하면 내용은 그대로 보인다.
+  document.documentElement.classList.add('js');
   if ('IntersectionObserver' in window && !reduceMotion) {
     const io = new IntersectionObserver(entries => {
       entries.forEach(en => {
@@ -263,6 +277,7 @@
       s.points.forEach(p => ul.appendChild(BW.el('li', { text: p })));
       const cta = $('#p-cta');
       cta.textContent = i === 0 ? '상담 신청하기' : '무료 상담 신청';
+      cta.appendChild(icon('ic-arrow', 'arr'));
       cta.setAttribute('href', '#consult');
       const side = SIDE.map((n, k) => `<span class="mock__nav${k === i + 1 ? ' is-on' : ''}">${n}</span>`).join('');
       $('#p-visual').innerHTML = `<div class="mock__side"><span class="mock__side-logo"><svg aria-hidden="true"><use href="#bw-mark"/></svg><span class="wm"><span class="wm__a">Biz</span><span class="wm__b">Way</span></span></span>${side}</div><div class="mock__main">${s.main}</div>`;
@@ -333,16 +348,44 @@
     const list = $('#svc-list');
     list.textContent = '';
     m.services.filter(s => s.id !== 'etc').forEach((s, i) => {
-      list.appendChild(BW.el('li', { class: 'svc reveal is-in' }, [
+      list.appendChild(BW.el('li', { class: 'svc' }, [
         BW.el('a', { href: `apply.html?service=${encodeURIComponent(s.id)}` }, [
+          BW.el('span', { class: 'svc__icon', 'aria-hidden': 'true' }, [icon(SVC_ICON[s.id] || 'ic-doc')]),
           BW.el('span', { class: 'svc__no', text: String(i + 1).padStart(2, '0') }),
           BW.el('span', { class: 'svc__name', text: s.label }),
           BW.el('span', { class: 'svc__desc', text: s.desc }),
-          BW.el('span', { class: 'svc__go', text: '신청하기' })
+          BW.el('span', { class: 'svc__go' }, ['신청하기', icon('ic-arrow', 'arr')])
         ])
       ]));
     });
   });
+
+  /* ---------------- 라운드별 상담 버튼 → 상담 폼 자동 선택 ---------------- */
+  // 비어 있는 칸만 채운다. 이미 고른 값은 덮어쓰지 않는다.
+  function preset(sel, value) {
+    if (!sel || sel.value) return;
+    if (!Array.from(sel.options).some(o => o.value === value)) return;
+    sel.value = value;
+    const f = sel.closest('.field');
+    if (f && f.classList.contains('has-error')) { f.classList.remove('has-error'); const p = f.querySelector('.field__err'); if (p) p.textContent = ''; }
+  }
+  $$('[data-round]').forEach(btn => btn.addEventListener('click', () => {
+    const fill = () => { preset($('#c-program'), '모두의창업'); preset($('#c-round'), btn.dataset.round); };
+    fill();
+    BW.meta().then(fill); // 선택지를 아직 못 불러왔으면 불러온 뒤 다시 적용
+  }));
+
+  /* ---------------- 모바일 하단 고정 상담 버튼 ---------------- */
+  const mcta = $('#mcta');
+  if (mcta && hero && 'IntersectionObserver' in window) {
+    let pastHero = false, atConsult = false;
+    const sync = () => mcta.classList.toggle('is-on', pastHero && !atConsult);
+    new IntersectionObserver(([en]) => { pastHero = !en.isIntersecting; sync(); }, { threshold: 0.35 }).observe(hero);
+    new IntersectionObserver(([en]) => { atConsult = en.isIntersecting; sync(); }, { rootMargin: '0px 0px -10% 0px' }).observe($('#consult'));
+    // 입력 중(모바일 키보드가 올라온 상태)에는 버튼을 숨긴다
+    document.addEventListener('focusin', e => { if (e.target.matches('input, select, textarea')) mcta.hidden = true; });
+    document.addEventListener('focusout', () => { mcta.hidden = false; });
+  }
 
   /* ---------------- 포트폴리오 ---------------- */
   function renderCases(items) {
