@@ -1,0 +1,39 @@
+{
+  "_guide": [
+    "공개할 제작 프로젝트를 items 배열에 추가하면 홈페이지에 '포트폴리오' 메뉴와 섹션이 나타납니다. items가 비어 있으면 둘 다 숨겨집니다.",
+    "실제로 제작한 결과물만 등록합니다. 고객 프로젝트는 고객 동의를 받은 경우에만 등록합니다.",
+    "kind: client(고객 프로젝트) | self(자체 제작 프로젝트) | collab(협업 프로젝트, role에 비즈웨이 담당 범위를 꼭 적기)",
+    "category: product-design | prototype | 3d-design | package | web",
+    "image: 대표 이미지 경로 (예: assets/portfolio/item-01.jpg). images: 상세 화면에 보일 이미지 목록 (없으면 image 사용)",
+    "published: false 로 두면 화면에 나오지 않습니다.",
+    "_example 은 형식 예시이며 화면에 나오지 않습니다."
+  ],
+  "_example": {
+    "id": "example-01",
+    "published": false,
+    "title": "프로젝트 이름",
+    "category": "prototype",
+    "kind": "self",
+    "summary": "카드에 보일 한두 줄 설명",
+    "period": "4주",
+    "scope": [
+      "제품 디자인",
+      "3D 모델링",
+      "시제품 제작"
+    ],
+    "deliverables": [
+      "렌더링 이미지",
+      "3D 원본 파일",
+      "시제품 2EA"
+    ],
+    "image": "assets/portfolio/example-01.jpg",
+    "images": [],
+    "overview": "프로젝트 개요",
+    "purpose": "제작 목적",
+    "design": "디자인 및 설계 과정",
+    "production": "제작 과정",
+    "result": "최종 결과물",
+    "role": "비즈웨이 담당 범위"
+  },
+  "items": []
+}

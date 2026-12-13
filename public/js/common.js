@@ -1,4 +1,4 @@
-/* BizWay 공통 — 창업자용 페이지(홈, 외주 신청)에서 함께 사용 */
+/* BizWay 공통 — 창업자용 페이지(홈, 제작 견적 요청)에서 함께 사용 */
 (function () {
   'use strict';
 
@@ -36,7 +36,7 @@
   function isNoServerError(err) {
     return BW.noServer || !err.status || err.status === 404 || err.status === 405;
   }
-  const NO_SERVER_MSG = '온라인 신청 기능을 준비하고 있습니다. 지금은 전화(010-6804-8123) 또는 이메일(skfrn123456@naver.com)로 문의해 주세요.';
+  const NO_SERVER_MSG = '온라인 견적 문의 기능을 준비하고 있습니다. 지금은 전화(010-6804-8123) 또는 이메일(skfrn123456@naver.com)로 문의해 주세요.';
 
   function el(tag, attrs, children) {
     const n = document.createElement(tag);
@@ -143,7 +143,7 @@
   function validateBasics(data, fields) {
     const errors = {};
     fields.forEach(f => { if (rules[f]) { const e = rules[f](data[f] || ''); if (e) errors[f] = e; } });
-    if (!data.services || data.services.length === 0) errors.services = '희망 외주 서비스를 하나 이상 선택해 주세요.';
+    if (!data.services || data.services.length === 0) errors.services = '희망 제작 분야를 하나 이상 선택해 주세요.';
     if (!data.consent_privacy) errors.consent_privacy = '개인정보 수집 및 이용에 동의해 주세요.';
     return errors;
   }

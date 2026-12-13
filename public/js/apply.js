@@ -1,4 +1,4 @@
-/* BizWay 외주 신청 (3단계) */
+/* BizWay 제작 견적 요청 (3단계) */
 (function () {
   'use strict';
   const BW = window.BW;
@@ -21,7 +21,7 @@
   BW.bindModals();
 
   BW.meta().then(m => {
-    if (!m) { msg.textContent = '서비스 목록을 불러오지 못했습니다. 새로고침해 주세요.'; msg.classList.add('is-error'); return; }
+    if (!m) { msg.textContent = '제작 분야 목록을 불러오지 못했습니다. 새로고침해 주세요.'; msg.classList.add('is-error'); return; }
     services = m.services;
     const box = $('#svc-pick');
     m.services.forEach((s, i) => {
@@ -54,14 +54,14 @@
   function checkStep(n) {
     const data = BW.collect(form);
     const errors = {};
-    if (n === 0 && data.services.length === 0) errors.services = '희망 외주 서비스를 하나 이상 선택해 주세요.';
+    if (n === 0 && data.services.length === 0) errors.services = '만들고 싶은 제작 분야를 하나 이상 선택해 주세요.';
     if (n === 1) {
       if (!data.item_name.trim()) errors.item_name = '창업 아이템명을 입력해 주세요.';
       if (data.requirements.trim().length < 10) errors.requirements = '제작 요구사항을 10자 이상 입력해 주세요.';
       if (data.reference_url && !/^https?:\/\/\S+$/i.test(data.reference_url.trim())) errors.reference_url = 'http:// 또는 https://로 시작하는 주소를 입력해 주세요.';
     }
     if (n === 2) Object.assign(errors, BW.validateBasics(data, ['name', 'phone', 'email', 'program', 'round']));
-    delete errors.services; if (n === 0 && data.services.length === 0) errors.services = '희망 외주 서비스를 하나 이상 선택해 주세요.';
+    delete errors.services; if (n === 0 && data.services.length === 0) errors.services = '만들고 싶은 제작 분야를 하나 이상 선택해 주세요.';
     if (n !== 2) delete errors.consent_privacy;
     return errors;
   }
@@ -98,7 +98,7 @@
     if (Object.keys(errors).length) { BW.showErrors(form, errors); return; }
     const data = BW.collect(form);
     data.type = 'outsource';
-    submit.disabled = true; submit.textContent = '신청하는 중...';
+    submit.disabled = true; submit.textContent = '요청하는 중...';
     try {
       const r = await BW.api('/api/applications', { method: 'POST', body: data });
       $('#apply-receipt').textContent = r.receiptNo;
@@ -120,7 +120,7 @@
       }
       msg.textContent = err.message; msg.classList.add('is-error');
     } finally {
-      submit.disabled = false; submit.textContent = '외주 신청하기';
+      submit.disabled = false; submit.textContent = '제작 견적 요청하기';
     }
   });
 

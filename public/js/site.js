@@ -47,7 +47,9 @@
   if ('IntersectionObserver' in window) {
     const spy = new IntersectionObserver(entries => {
       entries.forEach(en => {
-        if (en.isIntersecting) links.forEach(a => a.classList.toggle('is-current', a.getAttribute('href') === '#' + en.target.id));
+        if (!en.isIntersecting) return;
+        const key = '#' + (en.target.dataset.nav || en.target.id);
+        links.forEach(a => a.classList.toggle('is-current', a.getAttribute('href') === key));
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
     sections.forEach(s => spy.observe(s));
@@ -122,30 +124,31 @@
     }
   }
 
-  /* ---------------- 이용 프로세스 탭 ---------------- */
-  const SIDE = ['대시보드', '상담 신청', '견적·계약', '제작 진행', '서류 관리', '검수·납품'];
+  /* ---------------- 제작 프로세스 탭 ---------------- */
+  const SIDE = ['대시보드', '제작 상담', '견적·계약', '디자인·제작', '검수·수정', '최종 납품'];
   const ck = (on, t) => `<span class="mock__ck${on ? ' is-on' : ''}">${t}</span>`;
   const STEPS = [
     {
-      title: '필요한 것을 남기면<br>담당자가 사업화 범위를 정리합니다.',
-      desc: '참여 중인 지원사업과 진행 라운드, 필요한 외주를 남겨 주시면 현재 단계에서 해야 할 일과 일정을 정리해 드립니다.',
-      points: ['지원사업 · 진행 라운드 확인', '필요한 외주 범위 정리', '남은 집행 일정 확인'],
-      cta: ['상담 신청하기', '#consult'],
+      name: '제작 상담',
+      title: '만들고 싶은 결과물을<br>알려주세요.',
+      desc: '아이디어와 제작 목적, 참고 자료, 예산과 일정을 확인하고 제작 가능성과 진행 방향을 검토합니다.',
+      points: ['아이디어 · 제작 목적 확인', '참고 자료 · 예산 · 일정 확인', '제작 가능성 · 진행 방향 검토'],
       main: `
-        <div class="mock__top"><p class="mock__h">상담 접수 내역</p><span class="mock__tag">신규 접수</span></div>
+        <div class="mock__top"><p class="mock__h">제작 문의 내역</p><span class="mock__tag">신규 문의</span></div>
         <dl class="mock__panel">
           <div class="mock__row"><dt>창업 아이템</dt><dd>휴대용 공기질 측정기</dd></div>
-          <div class="mock__row"><dt>지원사업</dt><dd>모두의창업</dd></div>
-          <div class="mock__row"><dt>진행 라운드</dt><dd>1라운드</dd></div>
-          <div class="mock__row"><dt>희망 서비스</dt><dd class="mock__chips"><span class="mock__tag mock__tag--gray">제품 디자인</span><span class="mock__tag mock__tag--gray">시제품 제작</span><span class="mock__tag mock__tag--gray">행정서류 관리</span></dd></div>
+          <div class="mock__row"><dt>제작 목적</dt><dd>2라운드 평가용 외형 시제품</dd></div>
+          <div class="mock__row"><dt>지원사업</dt><dd>모두의창업 · 1라운드</dd></div>
+          <div class="mock__row"><dt>희망 제작 분야</dt><dd class="mock__chips"><span class="mock__tag mock__tag--gray">제품 디자인</span><span class="mock__tag mock__tag--gray">3D 설계</span><span class="mock__tag mock__tag--gray">시제품 제작</span></dd></div>
         </dl>
         <p class="mock__msg mock__msg--in">이번 라운드 안에 디자인과 시제품까지 마무리하고 싶어요.</p>
-        <p class="mock__msg">집행 마감일을 기준으로 일정을 역산해 범위를 정리해 드릴게요.</p>`
+        <p class="mock__msg">집행 마감일을 기준으로 제작 일정을 역산해 가능한 범위를 정리해 드릴게요.</p>`
     },
     {
-      title: '견적과 계약 조건을<br>한 번에 정리합니다.',
-      desc: '만들 결과물과 범위를 기준으로 견적을 드리고, 과업 범위, 납기, 수정 횟수, 검수 조건을 계약서에 담습니다.',
-      points: ['결과물 · 범위 기준 견적', '과업 범위 · 수정 횟수 명시', '지원사업 지침 기준 검토'],
+      name: '견적 및 계약',
+      title: '제작 범위와 조건을<br>확정합니다.',
+      desc: '작업 범위, 제작 방식, 비용, 납품 일정, 수정 횟수와 최종 산출물을 명확히 정한 후 계약을 진행합니다.',
+      points: ['작업 범위 · 제작 방식 확정', '비용 · 납품 일정 · 수정 횟수 명시', '최종 산출물 정의 후 계약'],
       main: `
         <div class="mock__top"><p class="mock__h">견적 · 계약 검토</p><span class="mock__tag">계약 검토</span></div>
         <div class="mock__grid2">
@@ -163,10 +166,10 @@
           <div class="mock__panel">
             <p class="mock__muted">계약서 체크리스트</p>
             <ul class="mock__check">
-              <li>${ck(true, '과업 범위 명시')}</li>
-              <li>${ck(true, '납기 · 지체 조건')}</li>
+              <li>${ck(true, '작업 범위 · 제작 방식')}</li>
+              <li>${ck(true, '납품 일정 · 지체 조건')}</li>
               <li>${ck(true, '수정 횟수 3회')}</li>
-              <li>${ck(true, '검수 기준')}</li>
+              <li>${ck(true, '최종 산출물 · 검수 기준')}</li>
               <li>${ck(false, '대금 지급 조건')}<span class="mock__tag mock__tag--gray">확인 중</span></li>
             </ul>
           </div>
@@ -174,9 +177,10 @@
         <div class="mock__foot"><span class="mock__btn">계약서 확정</span></div>`
     },
     {
-      title: '일정대로 만들고<br>중간 결과물을 공유합니다.',
-      desc: '정해진 일정에 맞춰 제작하고, 단계마다 중간 결과물을 공유해 수정 요청을 반영합니다.',
-      points: ['일정별 진행 현황 공유', '중간 결과물 공유 · 수정 반영', '담당자 한 명이 끝까지 소통'],
+      name: '디자인 및 제작',
+      title: '본격적인 제작을<br>시작합니다.',
+      desc: '확정된 기획과 제작 사양을 바탕으로 디자인, 설계, 제작 및 개발을 진행합니다.',
+      points: ['확정 사양 기준 제작', '일정별 진행 현황 공유', '디자인 · 설계 · 제작 · 개발'],
       main: `
         <div class="mock__top"><p class="mock__h">제작 일정</p><span class="mock__tag">제작 중 · 58%</span></div>
         <div class="mock__panel mock__gantt">
@@ -187,44 +191,36 @@
           <div class="mock__g"><span>최종 검수</span><div class="mock__g-track"><i class="is-wait" data-l="84" data-w="16"></i></div><span class="mock__muted">대기</span></div>
         </div>
         <div class="mock__panel"><dl>
-          <div class="mock__row"><dt>중간 검수</dt><dd>2차 시안 수정 요청 2건 반영 완료</dd></div>
+          <div class="mock__row"><dt>제작 사양</dt><dd>외형 디자인 확정안 · 3D 모델링 기준</dd></div>
           <div class="mock__row"><dt>다음 일정</dt><dd>3D 모델링 1차 공유</dd></div>
         </dl></div>`
     },
     {
-      title: '사업비 집행에 필요한 서류를<br>함께 준비합니다.',
-      desc: '견적서, 계약서, 거래명세서, 검수확인서 등 거래 단계에 맞춰 공급자 서류를 발행하고, 제출할 증빙을 정리합니다.',
-      points: ['단계별 필요 서류 정리', '공급자 서류 발행', '지원사업 지침 기준 확인'],
+      name: '중간 검수 및 수정',
+      title: '제작 과정을 공유하고<br>완성도를 높입니다.',
+      desc: '중간 결과물을 공유하고 고객의 피드백을 반영하여 계약 범위 내에서 수정과 보완을 진행합니다.',
+      points: ['중간 결과물 공유', '피드백 반영 · 수정', '계약 범위 내 보완'],
       main: `
-        <div class="mock__top"><p class="mock__h">행정서류</p><span class="mock__tag">3 / 5 준비</span></div>
+        <div class="mock__top"><p class="mock__h">중간 검수 · 수정 요청</p><span class="mock__tag">수정 2 / 3회</span></div>
         <div class="mock__panel">
-          <div class="mock__bar"><i data-w="60"></i></div>
+          <p class="mock__muted">2차 시안 공유</p>
           <ul class="mock__check">
-            <li>${ck(true, '견적서')}<span class="mock__tag mock__tag--mint">완료</span></li>
-            <li>${ck(true, '계약서')}<span class="mock__tag mock__tag--mint">완료</span></li>
-            <li>${ck(true, '거래명세서')}<span class="mock__tag mock__tag--mint">완료</span></li>
-            <li>${ck(false, '세금계산서')}<span class="mock__tag">발행 예정</span></li>
-            <li>${ck(false, '검수확인서')}<span class="mock__tag mock__tag--gray">납품 시 발행</span></li>
+            <li>${ck(true, '버튼 위치 하단으로 이동')}<span class="mock__tag mock__tag--mint">반영 완료</span></li>
+            <li>${ck(true, '상단 곡률 완만하게 조정')}<span class="mock__tag mock__tag--mint">반영 완료</span></li>
+            <li>${ck(false, '컬러 2안 추가 비교')}<span class="mock__tag">반영 중</span></li>
           </ul>
         </div>
-        <p class="mock__muted">제출 서류와 양식은 해당 지원사업의 지침을 기준으로 확인합니다.</p>`
+        <p class="mock__msg mock__msg--in">2차 시안 좋아요. 컬러만 한 가지 더 비교해 보고 싶어요.</p>
+        <p class="mock__msg">계약된 수정 범위 안에서 컬러 2안을 추가해 공유드릴게요.</p>`
     },
     {
-      title: '기준에 맞는지 확인하고<br>납품까지 마무리합니다.',
-      desc: '계약 때 정한 검수 기준으로 결과물을 확인하고, 최종 파일과 서류를 정리해 납품을 완료합니다.',
-      points: ['계약 기준 최종 검수', '결과물 · 원본 파일 인계', '결과보고 자료 정리'],
+      name: '최종 납품',
+      title: '완성된 결과물을<br>전달합니다.',
+      desc: '최종 검수를 마친 결과물과 계약상 제공되는 원본 파일, 거래 및 검수 관련 증빙자료를 전달합니다.',
+      points: ['최종 검수 완료', '결과물 · 원본 파일 전달', '거래 · 검수 증빙자료 전달'],
       main: `
-        <div class="mock__top"><p class="mock__h">검수 · 납품</p><span class="mock__tag mock__tag--mint">납품 완료</span></div>
+        <div class="mock__top"><p class="mock__h">최종 납품</p><span class="mock__tag mock__tag--mint">납품 완료</span></div>
         <div class="mock__grid2">
-          <div class="mock__panel">
-            <p class="mock__muted">최종 검수</p>
-            <ul class="mock__check">
-              <li>${ck(true, '외형 · 치수 확인')}</li>
-              <li>${ck(true, '요구 기능 구현')}</li>
-              <li>${ck(true, '수정 요청 반영')}</li>
-              <li>${ck(true, '원본 파일 인계')}</li>
-            </ul>
-          </div>
           <div class="mock__panel">
             <p class="mock__muted">납품 결과물</p>
             <p class="mock__big">검수 통과</p>
@@ -234,8 +230,17 @@
               <div class="mock__row"><dt>시제품</dt><dd>2EA</dd></div>
             </dl>
           </div>
+          <div class="mock__panel">
+            <p class="mock__muted">증빙자료</p>
+            <ul class="mock__check">
+              <li>${ck(true, '계약서')}<span class="mock__tag mock__tag--mint">완료</span></li>
+              <li>${ck(true, '세금계산서')}<span class="mock__tag mock__tag--mint">완료</span></li>
+              <li>${ck(true, '거래명세서')}<span class="mock__tag mock__tag--mint">완료</span></li>
+              <li>${ck(true, '검수확인서')}<span class="mock__tag mock__tag--mint">완료</span></li>
+            </ul>
+          </div>
         </div>
-        <div class="mock__foot"><span class="mock__btn">결과보고 자료 정리</span></div>`
+        <p class="mock__muted">제출 서류와 양식은 해당 지원사업의 지침을 기준으로 확인합니다.</p>`
     }
   ];
 
@@ -249,13 +254,13 @@
 
     function render(i) {
       const s = STEPS[i];
-      $('#p-step').textContent = `STEP ${String(i + 1).padStart(2, '0')}`;
+      $('#p-step').textContent = `STEP ${String(i + 1).padStart(2, '0')} · ${s.name}`;
       $('#p-title').innerHTML = s.title; // 상수 문자열
       $('#p-desc').textContent = s.desc;
       const ul = $('#p-points'); ul.textContent = '';
       s.points.forEach(p => ul.appendChild(BW.el('li', { text: p })));
       const cta = $('#p-cta');
-      cta.textContent = i === 0 ? '상담 신청하기' : '무료 상담 신청';
+      cta.textContent = i === 0 ? '제작 상담 신청하기' : '무료 견적 받기';
       cta.appendChild(icon('ic-arrow', 'arr'));
       cta.setAttribute('href', '#consult');
       const side = SIDE.map((n, k) => `<span class="mock__nav${k === i + 1 ? ' is-on' : ''}">${n}</span>`).join('');
@@ -321,25 +326,101 @@
     void userPicked;
   }
 
-  /* ---------------- 외주 서비스 목록 (API 기준 갱신) ---------------- */
-  BW.meta().then(m => {
-    if (!m) return;
-    const list = $('#svc-list');
-    list.textContent = '';
-    m.services.filter(s => s.id !== 'etc').forEach((s, i) => {
-      list.appendChild(BW.el('li', { class: 'svc' }, [
-        BW.el('a', { href: `apply.html?service=${encodeURIComponent(s.id)}` }, [
-          BW.el('span', { class: 'svc__icon', 'aria-hidden': 'true' }, [icon(SVC_ICON[s.id] || 'ic-doc')]),
-          BW.el('span', { class: 'svc__no', text: String(i + 1).padStart(2, '0') }),
-          BW.el('span', { class: 'svc__name', text: s.label }),
-          BW.el('span', { class: 'svc__desc', text: s.desc }),
-          BW.el('span', { class: 'svc__go' }, ['신청하기', icon('ic-arrow', 'arr')])
-        ])
-      ]));
-    });
-  });
+  /* ---------------- 제작 포트폴리오 ---------------- */
+  // 데이터는 assets/portfolio.json 한 곳에서 관리한다 (화면 코드와 분리).
+  // 공개할 프로젝트가 없으면 메뉴·섹션을 숨기고, 히어로 두 번째 버튼은 '제작 분야 살펴보기'를 유지한다.
+  const CATS = [
+    { id: 'all', label: '전체' },
+    { id: 'product-design', label: '제품 디자인' },
+    { id: 'prototype', label: '시제품 제작' },
+    { id: '3d-design', label: '3D 설계' },
+    { id: 'package', label: '패키지 제작' },
+    { id: 'web', label: '웹 개발' }
+  ];
+  const KIND = { client: '고객 프로젝트', self: '자체 제작 프로젝트', collab: '협업 프로젝트' };
+  const catLabel = id => (CATS.find(c => c.id === id) || {}).label || '';
+  // 공개 조건: 제목·분야·프로젝트 유형이 있고 published가 false가 아닌 항목
+  const isPublic = p => p && p.published !== false && p.title && CATS.some(c => c.id === p.category && c.id !== 'all') && KIND[p.kind];
+  const list = v => (Array.isArray(v) ? v : v ? [v] : []).filter(Boolean);
 
-  /* ---------------- 라운드별 상담 버튼 → 상담 폼 자동 선택 ---------------- */
+  function pfoCard(p, onOpen) {
+    const body = [
+      BW.el('p', { class: 'pfo-card__meta' }, [
+        BW.el('span', { class: 'pfo-card__cat', text: catLabel(p.category) }),
+        BW.el('span', { class: 'pfo-card__kind', text: KIND[p.kind] })
+      ]),
+      BW.el('h3', { class: 'pfo-card__title', text: p.title })
+    ];
+    if (p.summary) body.push(BW.el('p', { class: 'pfo-card__desc', text: p.summary }));
+    const facts = [['제작 기간', p.period], ['제작 범위', list(p.scope).join(', ')], ['납품물', list(p.deliverables).join(', ')]]
+      .filter(r => r[1]).map(([k, v]) => BW.el('div', null, [BW.el('dt', { text: k }), BW.el('dd', { text: v })]));
+    if (facts.length) body.push(BW.el('dl', { class: 'pfo-card__facts' }, facts));
+    body.push(BW.el('span', { class: 'pfo-card__more' }, ['자세히 보기', icon('ic-arrow', 'arr')]));
+    const media = p.image
+      ? BW.el('span', { class: 'pfo-card__img' }, [BW.el('img', { src: p.image, alt: `${p.title} 대표 이미지`, loading: 'lazy' })])
+      : BW.el('span', { class: 'pfo-card__img pfo-card__img--icon', 'aria-hidden': 'true' }, [icon(SVC_ICON[p.category] || 'ic-design')]);
+    const btn = BW.el('button', { class: 'pfo-card', type: 'button', 'data-open': 'pfo-modal', 'aria-haspopup': 'dialog' }, [media, BW.el('span', { class: 'pfo-card__body' }, body)]);
+    btn.addEventListener('click', () => onOpen(p));
+    return BW.el('li', { 'data-cat': p.category }, [btn]);
+  }
+
+  function pfoDetail(p) {
+    const box = $('#pfo-modal-body');
+    box.textContent = '';
+    box.appendChild(BW.el('p', { class: 'pfo-d__meta' }, [
+      BW.el('span', { class: 'pfo-card__cat', text: catLabel(p.category) }),
+      BW.el('span', { class: 'pfo-card__kind', text: KIND[p.kind] })
+    ]));
+    box.appendChild(BW.el('h3', { id: 'pfo-m-title', class: 'pfo-d__title', text: p.title }));
+    list(p.images && p.images.length ? p.images : p.image).forEach((src, i) => {
+      box.appendChild(BW.el('figure', { class: 'pfo-d__img' }, [BW.el('img', { src, alt: `${p.title} 이미지 ${i + 1}`, loading: 'lazy' })]));
+    });
+    const facts = [['제작 기간', p.period], ['주요 제작 범위', list(p.scope).join(', ')], ['최종 납품물', list(p.deliverables).join(', ')]]
+      .filter(r => r[1]).map(([k, v]) => BW.el('div', null, [BW.el('dt', { text: k }), BW.el('dd', { text: v })]));
+    if (facts.length) box.appendChild(BW.el('dl', { class: 'pfo-d__facts' }, facts));
+    [['프로젝트 개요', p.overview || p.summary], ['제작 목적', p.purpose], ['디자인 및 설계 과정', p.design], ['제작 과정', p.production], ['최종 결과물', p.result], ['비즈웨이 담당 범위', p.role]]
+      .filter(r => r[1]).forEach(([k, v]) => {
+        box.appendChild(BW.el('h4', { class: 'pfo-d__h', text: k }));
+        box.appendChild(BW.el('p', { class: 'pfo-d__p', text: v }));
+      });
+    const svc = p.category ? `apply.html?service=${encodeURIComponent(p.category)}` : 'apply.html';
+    box.appendChild(BW.el('a', { class: 'btn btn--primary btn--block btn--lg pfo-d__cta', href: svc }, ['이 분야 제작 문의하기', icon('ic-arrow', 'arr')]));
+  }
+
+  function renderPortfolio(items) {
+    const shown = (items || []).filter(isPublic);
+    const sec = $('#portfolio');
+    if (!sec) return;
+    sec.hidden = shown.length === 0;
+    $$('[data-portfolio-link]').forEach(a => { a.hidden = shown.length === 0; });
+    if (!shown.length) return;
+    // 공개 사례가 생기면 히어로 두 번째 버튼을 '제작 사례 보기'로 바꾼다
+    const h2 = $('#hero-2nd');
+    if (h2) { h2.setAttribute('href', '#portfolio'); h2.querySelector('span').textContent = '제작 사례 보기'; }
+    const grid = $('#pfo-list');
+    const empty = $('#pfo-empty');
+    grid.textContent = '';
+    shown.forEach(p => grid.appendChild(pfoCard(p, pfoDetail)));
+    const filter = $('#pfo-filter');
+    filter.textContent = '';
+    CATS.forEach((c, i) => {
+      const n = c.id === 'all' ? shown.length : shown.filter(p => p.category === c.id).length;
+      const b = BW.el('button', { class: 'pfo-filter__b', type: 'button', 'aria-pressed': String(i === 0) }, [c.label, BW.el('span', { text: String(n) })]);
+      b.addEventListener('click', () => {
+        $$('.pfo-filter__b', filter).forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+        let visible = 0;
+        $$('#pfo-list > li').forEach(li => { const on = c.id === 'all' || li.dataset.cat === c.id; li.hidden = !on; if (on) visible++; });
+        empty.hidden = visible > 0;
+      });
+      filter.appendChild(b);
+    });
+  }
+  fetch('assets/portfolio.json', { cache: 'no-cache' })
+    .then(r => (r.ok ? r.json() : { items: [] }))
+    .then(d => renderPortfolio(d.items))
+    .catch(() => renderPortfolio([]));
+
+  /* ---------------- 라운드별 견적 문의 버튼 → 견적 문의 폼 자동 선택 ---------------- */
   // 비어 있는 칸만 채운다. 이미 고른 값은 덮어쓰지 않는다.
   function preset(sel, value) {
     if (!sel || sel.value) return;
@@ -354,7 +435,7 @@
     BW.meta().then(fill); // 선택지를 아직 못 불러왔으면 불러온 뒤 다시 적용
   }));
 
-  /* ---------------- 모바일 하단 고정 상담 버튼 ---------------- */
+  /* ---------------- 모바일 하단 고정 견적 문의 버튼 ---------------- */
   const mcta = $('#mcta');
   if (mcta && hero && 'IntersectionObserver' in window) {
     let pastHero = false, atConsult = false;
@@ -433,7 +514,7 @@
     else $('#faq-list').appendChild(BW.el('p', { text: '질문 목록을 불러오지 못했습니다. 새로고침해 주세요.' }));
   });
 
-  /* ---------------- 무료 상담 신청 ---------------- */
+  /* ---------------- 무료 제작 견적 문의 ---------------- */
   const form = $('#consult-form');
   const done = $('#consult-done');
   if (form) {
@@ -454,10 +535,10 @@
       const data = BW.collect(form);
       data.type = 'consult';
       const errors = BW.validateBasics(data, ['name', 'phone', 'email', 'program', 'round']);
-      if ((data.message || '').trim().length < 5) errors.message = '상담 내용을 5자 이상 입력해 주세요.';
+      if ((data.message || '').trim().length < 5) errors.message = '제작 문의 내용을 5자 이상 입력해 주세요.';
       if (Object.keys(errors).length) { BW.showErrors(form, errors); return; }
       const btn = form.querySelector('[type="submit"]');
-      btn.disabled = true; btn.textContent = '신청하는 중...';
+      btn.disabled = true; btn.textContent = '요청하는 중...';
       try {
         const r = await BW.api('/api/applications', { method: 'POST', body: data });
         $('#consult-receipt').textContent = r.receiptNo;
@@ -469,7 +550,7 @@
         if (err.errors && Object.keys(err.errors).length) BW.showErrors(form, err.errors);
         msg.textContent = err.message; msg.classList.add('is-error');
       } finally {
-        btn.disabled = false; btn.textContent = '무료 상담 신청하기';
+        btn.disabled = false; btn.textContent = '무료 견적 요청하기';
       }
     });
     $('#consult-again').addEventListener('click', () => { done.hidden = true; form.hidden = false; form.querySelector('input').focus(); });

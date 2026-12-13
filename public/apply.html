@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>외주 서비스 신청 — BizWay</title>
-<meta name="description" content="제품 디자인, 시제품 제작, 3D 설계, 패키지 제작, 웹 개발, 행정서류 관리 외주 신청">
+<title>제작 견적 요청 — 비즈웨이 BizWay</title>
+<meta name="description" content="제품 디자인, 시제품 제작, 3D 설계, 패키지 제작, 웹 개발 제작 견적 요청. 정부지원사업 계약 및 증빙서류 문의도 함께 받습니다.">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="css/site.css?v=20261214b">
-<link rel="stylesheet" href="css/page.css?v=20261214b">
-<script src="js/common.js?v=20261214b" defer></script>
-<script src="js/apply.js?v=20261214b" defer></script>
+<link rel="stylesheet" href="css/site.css?v=20261214c">
+<link rel="stylesheet" href="css/page.css?v=20261214c">
+<script src="js/common.js?v=20261214c" defer></script>
+<script src="js/apply.js?v=20261214c" defer></script>
 </head>
 <body class="page">
 <svg class="sprite" aria-hidden="true">
@@ -36,24 +36,24 @@
 
 <main class="apply">
   <div class="apply__head">
-    <p class="eyebrow">OUTSOURCING REQUEST</p>
-    <h1 class="apply__title">외주 서비스 신청</h1>
-    <p class="apply__desc">필요한 서비스와 제작 요구사항을 남겨 주시면<br class="br-m"> 담당자가 확인 후 견적과 일정을 안내드립니다.<br>회원가입 없이 신청할 수 있습니다.</p>
+    <p class="eyebrow">PROJECT REQUEST</p>
+    <h1 class="apply__title">제작 견적 요청</h1>
+    <p class="apply__desc">만들고 싶은 제품이나 서비스에 대해 알려주세요.<br> 비즈웨이가 제작 가능 여부와 예상 비용, 납품 일정을 검토해 안내드립니다.<br>회원가입 없이 신청할 수 있습니다.</p>
   </div>
 
   <ol class="steps" aria-label="신청 단계">
-    <li class="steps__i is-on" data-step="0"><span>01</span>서비스 선택</li>
-    <li class="steps__i" data-step="1"><span>02</span>제작 요구사항</li>
-    <li class="steps__i" data-step="2"><span>03</span>신청자 정보</li>
+    <li class="steps__i is-on" data-step="0"><span>01</span>제작 분야 선택</li>
+    <li class="steps__i" data-step="1"><span>02</span>제작 상세 정보</li>
+    <li class="steps__i" data-step="2"><span>03</span>의뢰인 정보</li>
   </ol>
 
   <form class="form apply__form" id="apply-form" novalidate>
     <!-- STEP 1 -->
     <section class="apply__step" data-panel="0">
-      <h2 class="apply__h">어떤 외주가 필요하신가요?</h2>
+      <h2 class="apply__h">어떤 결과물을 만들고 싶으신가요?</h2>
       <p class="apply__sub">여러 개를 함께 선택할 수 있습니다.</p>
       <fieldset class="field">
-        <legend class="sr">희망 외주 서비스</legend>
+        <legend class="sr">희망 제작 분야</legend>
         <div class="svc-pick" id="svc-pick"></div>
         <p class="field__err" data-for="services"></p>
       </fieldset>
@@ -61,7 +61,7 @@
 
     <!-- STEP 2 -->
     <section class="apply__step" data-panel="1" hidden>
-      <h2 class="apply__h">무엇을 만들고 싶으신가요?</h2>
+      <h2 class="apply__h">제작 상세 정보를 알려 주세요.</h2>
       <p class="apply__sub">아는 만큼만 적어 주셔도 됩니다. 상담에서 함께 구체화합니다.</p>
       <div class="field">
         <label for="a-item">창업 아이템명 <em>*</em></label>
@@ -76,7 +76,7 @@
       </div>
       <div class="field-row">
         <div class="field">
-          <label for="a-schedule">희망 완료 시점</label>
+          <label for="a-schedule">희망 납품 시점</label>
           <input id="a-schedule" name="schedule" type="text" maxlength="40" placeholder="ex) 2027년 2월 말 / 라운드 종료 전">
           <p class="field__err" data-for="schedule"></p>
         </div>
@@ -95,8 +95,8 @@
 
     <!-- STEP 3 -->
     <section class="apply__step" data-panel="2" hidden>
-      <h2 class="apply__h">신청자 정보를 입력해 주세요.</h2>
-      <p class="apply__sub">입력하신 연락처로 상담 일정을 안내드립니다.</p>
+      <h2 class="apply__h">의뢰인 정보를 입력해 주세요.</h2>
+      <p class="apply__sub">입력하신 연락처로 견적과 상담 일정을 안내드립니다.</p>
       <div class="field">
         <label for="a-name">성함 <em>*</em></label>
         <input id="a-name" name="name" type="text" autocomplete="name" maxlength="30" placeholder="ex) 홍길동">
@@ -128,7 +128,7 @@
       </div>
       <div class="field">
         <label for="a-msg">추가 문의</label>
-        <textarea id="a-msg" name="message" rows="3" maxlength="2000" placeholder="상담 시 함께 확인하고 싶은 내용이 있다면 적어 주세요."></textarea>
+        <textarea id="a-msg" name="message" rows="3" maxlength="2000" placeholder="견적 상담 시 함께 확인하고 싶은 내용이 있다면 적어 주세요."></textarea>
         <p class="field__err" data-for="message"></p>
       </div>
       <div class="hp" aria-hidden="true"><label>웹사이트 <input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
@@ -145,27 +145,27 @@
     <div class="apply__nav">
       <button class="btn btn--line btn--lg" type="button" id="a-prev" hidden>이전</button>
       <button class="btn btn--primary btn--lg" type="button" id="a-next">다음</button>
-      <button class="btn btn--primary btn--lg" type="submit" id="a-submit" hidden>외주 신청하기</button>
+      <button class="btn btn--primary btn--lg" type="submit" id="a-submit" hidden>제작 견적 요청하기</button>
     </div>
     <p class="form__note" id="apply-msg" role="status"></p>
   </form>
 
   <div class="done apply__done" id="apply-done" hidden tabindex="-1">
-    <p class="done__eyebrow">신청 완료</p>
-    <h2 class="done__title">외주 신청이 접수되었습니다.</h2>
-    <p class="done__desc">담당자가 요구사항을 검토한 뒤 영업일 기준 1~2일 안에 연락드립니다.<br>견적과 일정 안내는 상담 후 진행됩니다.</p>
+    <p class="done__eyebrow">요청 완료</p>
+    <h2 class="done__title">제작 견적 요청이 접수되었습니다.</h2>
+    <p class="done__desc">담당자가 요구사항을 검토한 뒤 영업일 기준 1~2일 안에 연락드립니다.<br>제작 가능 여부와 예상 비용, 납품 일정은 상담 후 안내드립니다.</p>
     <dl class="done__meta"><dt>접수번호</dt><dd id="apply-receipt">-</dd></dl>
-    <dl class="done__meta done__meta--sub"><dt>신청 서비스</dt><dd id="apply-services">-</dd></dl>
+    <dl class="done__meta done__meta--sub"><dt>의뢰 분야</dt><dd id="apply-services">-</dd></dl>
     <div class="done__actions">
       <a class="btn btn--primary" href="./">홈으로</a>
-      <a class="btn btn--line" href="apply.html">새 외주 신청</a>
+      <a class="btn btn--line" href="apply.html">새 견적 요청</a>
     </div>
   </div>
 </main>
 
 <footer class="footer footer--min">
   <div class="wrap">
-    <p class="footer__disclaimer">비즈웨이(BizWay)는 모두의창업 공식 운영기관이 아닌 독립적인 사업화 지원 서비스입니다.</p>
+    <p class="footer__disclaimer">비즈웨이(BizWay)는 모두의창업 공식 운영기관이 아닌 독립적인 사업화 전문 제작사입니다.</p>
     <p class="footer__contact">문의 <a href="tel:01068048123">010-6804-8123</a><span aria-hidden="true"> · </span><a href="mailto:skfrn123456@naver.com">skfrn123456@naver.com</a></p>
     <p class="footer__copy"><a href="privacy.html"><b>개인정보처리방침</b></a> · <a href="terms.html">이용약관</a> · © BizWay</p>
   </div>
@@ -175,7 +175,7 @@
   <div class="modal__box">
     <h3 id="pm-title">개인정보 수집 및 이용 동의</h3>
     <table class="modal__table">
-      <tr><th>수집 항목</th><td>성함, 연락처, 이메일, 참여 지원사업, 진행 라운드, 희망 서비스, 상담·제작 요청 내용</td></tr>
+      <tr><th>수집 항목</th><td>성함, 연락처, 이메일, 참여 지원사업, 진행 라운드, 희망 제작 분야, 상담·제작 요청 내용</td></tr>
       <tr><th>이용 목적</th><td>상담 신청 확인 및 회신, 견적·제작 안내, 서비스 진행 관리</td></tr>
       <tr><th>보유 기간</th><td>상담 종료 후 1년 (계약이 체결된 경우 관계 법령에 따른 보존 기간)</td></tr>
     </table>
