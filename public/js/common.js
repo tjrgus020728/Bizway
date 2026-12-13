@@ -22,7 +22,7 @@
   // 서버 없이(GitHub Pages 등) 열렸을 때 쓰는 기본 데이터
   let defaultsPromise;
   function defaults() {
-    if (!defaultsPromise) defaultsPromise = fetch('assets/defaults.json').then(r => r.ok ? r.json() : null).catch(() => null);
+    if (!defaultsPromise) defaultsPromise = fetch('assets/defaults.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null);
     return defaultsPromise;
   }
 
