@@ -123,7 +123,7 @@
   }
 
   /* ---------------- 이용 프로세스 탭 ---------------- */
-  const SIDE = ['대시보드', '상담 신청', '업체 매칭', '견적·계약', '제작 관리', '서류 관리', '검수·납품'];
+  const SIDE = ['대시보드', '상담 신청', '견적·계약', '제작 진행', '서류 관리', '검수·납품'];
   const ck = (on, t) => `<span class="mock__ck${on ? ' is-on' : ''}">${t}</span>`;
   const STEPS = [
     {
@@ -143,41 +143,20 @@
         <p class="mock__msg">집행 마감일을 기준으로 일정을 역산해 범위를 정리해 드릴게요.</p>`
     },
     {
-      title: '아이템에 맞는<br>전문 외주업체를 선별합니다.',
-      desc: '제작 분야와 포트폴리오, 일정·예산 조건을 비교해 적합한 업체를 추천합니다. 최종 선택은 창업자가 합니다.',
-      points: ['분야별 전문업체 선별', '포트폴리오 · 납기 비교', '창업자 최종 선택'],
+      title: '견적과 계약 조건을<br>한 번에 정리합니다.',
+      desc: '만들 결과물과 범위를 기준으로 견적을 드리고, 과업 범위, 납기, 수정 횟수, 검수 조건을 계약서에 담습니다.',
+      points: ['결과물 · 범위 기준 견적', '과업 범위 · 수정 횟수 명시', '지원사업 지침 기준 검토'],
       main: `
-        <div class="mock__top"><p class="mock__h">업체 매칭 · 제품 디자인</p><span class="mock__tag">후보 3곳</span></div>
-        <div class="mock__panel">
-          <table class="mock__table">
-            <thead><tr><th>업체</th><th>분야 적합도</th><th>예상 납기</th><th>상태</th></tr></thead>
-            <tbody>
-              <tr class="is-pick"><td>A 디자인 스튜디오</td><td><div class="mock__bar"><i data-w="92"></i></div></td><td>4주</td><td><span class="mock__tag">추천</span></td></tr>
-              <tr><td>B 산업디자인</td><td><div class="mock__bar"><i data-w="78"></i></div></td><td>5주</td><td><span class="mock__tag mock__tag--gray">검토</span></td></tr>
-              <tr><td>C 프로덕트랩</td><td><div class="mock__bar"><i data-w="70"></i></div></td><td>3주</td><td><span class="mock__tag mock__tag--gray">검토</span></td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="mock__panel"><dl>
-          <div class="mock__row"><dt>선정 기준</dt><dd>유사 제품 포트폴리오 · 집행 마감 내 납기</dd></div>
-          <div class="mock__row"><dt>확인 사항</dt><dd>사업자 등록 · 세금계산서 발행 가능 여부</dd></div>
-        </dl></div>
-        <div class="mock__foot"><span class="mock__btn">업체 선택</span></div>`
-    },
-    {
-      title: '비교견적과 계약 조건을<br>한 번에 검토합니다.',
-      desc: '업체별 견적을 같은 기준으로 비교하고 과업 범위, 납기, 수정 횟수, 검수 조건을 계약서에 담습니다.',
-      points: ['같은 기준의 비교견적', '과업 범위 · 수정 횟수 명시', '지원사업 지침 기준 검토'],
-      main: `
-        <div class="mock__top"><p class="mock__h">견적 비교 · 계약 검토</p><span class="mock__tag">계약 검토</span></div>
+        <div class="mock__top"><p class="mock__h">견적 · 계약 검토</p><span class="mock__tag">계약 검토</span></div>
         <div class="mock__grid2">
           <div class="mock__panel">
             <table class="mock__table">
-              <thead><tr><th>업체</th><th>견적 금액</th><th>수정</th></tr></thead>
+              <thead><tr><th>견적 항목</th><th>금액</th></tr></thead>
               <tbody>
-                <tr class="is-pick"><td>A 스튜디오</td><td>₩4,800,000</td><td>3회</td></tr>
-                <tr><td>B 산업디자인</td><td>₩5,200,000</td><td>2회</td></tr>
-                <tr><td>C 프로덕트랩</td><td>₩4,300,000</td><td>1회</td></tr>
+                <tr><td>제품 디자인</td><td>₩2,400,000</td></tr>
+                <tr><td>3D 모델링</td><td>₩1,200,000</td></tr>
+                <tr><td>시제품 출력 2EA</td><td>₩1,200,000</td></tr>
+                <tr class="is-pick"><td>합계</td><td>₩4,800,000</td></tr>
               </tbody>
             </table>
           </div>
@@ -195,9 +174,9 @@
         <div class="mock__foot"><span class="mock__btn">계약서 확정</span></div>`
     },
     {
-      title: '제작 일정과 중간 검수를<br>대신 챙깁니다.',
-      desc: '업체와의 소통 창구를 하나로 모으고, 일정별 진행 상황과 중간 결과물을 확인해 수정 요청까지 관리합니다.',
-      points: ['일정별 진행 현황 공유', '중간 검수 · 수정 요청', '업체 소통 창구 일원화'],
+      title: '일정대로 만들고<br>중간 결과물을 공유합니다.',
+      desc: '정해진 일정에 맞춰 제작하고, 단계마다 중간 결과물을 공유해 수정 요청을 반영합니다.',
+      points: ['일정별 진행 현황 공유', '중간 결과물 공유 · 수정 반영', '담당자 한 명이 끝까지 소통'],
       main: `
         <div class="mock__top"><p class="mock__h">제작 일정</p><span class="mock__tag">제작 중 · 58%</span></div>
         <div class="mock__panel mock__gantt">
@@ -224,7 +203,7 @@
             <li>${ck(true, '견적서')}<span class="mock__tag mock__tag--mint">완료</span></li>
             <li>${ck(true, '계약서')}<span class="mock__tag mock__tag--mint">완료</span></li>
             <li>${ck(true, '거래명세서')}<span class="mock__tag mock__tag--mint">완료</span></li>
-            <li>${ck(false, '세금계산서 (업체 발행)')}<span class="mock__tag">발행 예정</span></li>
+            <li>${ck(false, '세금계산서')}<span class="mock__tag">발행 예정</span></li>
             <li>${ck(false, '검수확인서')}<span class="mock__tag mock__tag--gray">납품 시 발행</span></li>
           </ul>
         </div>

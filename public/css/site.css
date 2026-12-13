@@ -291,7 +291,7 @@ body.menu-open { overflow: hidden; }
 
 /* ---------- 프로세스 ---------- */
 .sec--navy .eyebrow--line { color: var(--accent); }
-.ptabs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-bottom: clamp(40px, 4.4vw, 64px); }
+.ptabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: clamp(40px, 4.4vw, 64px); }
 .ptab { position: relative; text-align: left; background: transparent; border: 1px solid var(--border-dark); border-radius: 14px; padding: 18px 18px 16px; min-height: 84px; color: var(--text-dark-secondary); overflow: hidden; transition: color .25s, background-color .25s, border-color .25s; }
 .ptab:hover { color: #fff; border-color: rgba(255,255,255,.22); }
 .ptab.is-active { color: #fff; background: var(--bg-dark-surface); border-color: rgba(92,225,173,.38); }
